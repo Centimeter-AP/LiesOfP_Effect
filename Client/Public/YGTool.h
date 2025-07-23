@@ -1,10 +1,13 @@
 #pragma once
-#include "ImGuiTool.h"
+#include "GameObject.h"
+
+#define USE_IMGUI
+#include "Client_Defines.h"
+#undef USE_IMGUI
 
 NS_BEGIN(Client)
 
-
-class CYGTool final : public CImGuiTool
+class CYGTool final : public CGameObject
 {
 private:
 	CYGTool(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
@@ -23,7 +26,7 @@ private:
 	HRESULT Render_HiTool();
 	HRESULT Render_Hi2Tool();
 public:
-	static CYGTool* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg);
+	static CYGTool* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg = nullptr);
 	virtual CGameObject* Clone(void* pArg) override;
 	virtual void Free() override;
 

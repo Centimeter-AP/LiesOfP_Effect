@@ -1,18 +1,17 @@
-#include "GameInstance.h"
 #include "YGTool.h"
+#include "GameInstance.h"
 
 //ImGuiFileDialog g_ImGuiFileDialog;
 //ImGuiFileDialog::Instance() 이래 싱글톤으로 쓰라고 신이 말하고 감
 
-
 CYGTool::CYGTool(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
-	: CImGuiTool{ pDevice, pContext }
+	: CGameObject{ pDevice, pContext }
 {
 
 }
 
 CYGTool::CYGTool(const CYGTool& Prototype)
-	: CImGuiTool(Prototype)
+	: CGameObject(Prototype)
 {
 }
 
@@ -45,14 +44,11 @@ void CYGTool::Late_Update(_float fTimeDelta)
 
 HRESULT CYGTool::Render()
 {
-	if (m_pWindowData->ShowConvertMenu)
-	{
-		if (FAILED(Render_HiTool()))
-			return E_FAIL;
+	if (FAILED(Render_HiTool()))
+		return E_FAIL;
 
-		if (FAILED(Render_Hi2Tool()))
-			return E_FAIL;
-	}
+	if (FAILED(Render_Hi2Tool()))
+		return E_FAIL;
 
 	return S_OK;
 }
@@ -60,10 +56,11 @@ HRESULT CYGTool::Render()
 HRESULT CYGTool::Render_HiTool()
 {
 	SetNextWindowSize(ImVec2(200, 300));
-	Begin("YG Tools", &m_pWindowData->ShowConvertMenu, NULL);
+	_bool open = true;
+	Begin("YG Tools", &open, NULL);
 
 	IGFD::FileDialogConfig config;
-	if (Button("Hello"))
+	if (Button(u8"안녕"))
 	{
 
 	}
@@ -94,7 +91,8 @@ HRESULT CYGTool::Render_HiTool()
 HRESULT CYGTool::Render_Hi2Tool()
 {
 	SetNextWindowSize(ImVec2(200, 300));
-	ImGui::Begin("Hi2 Tools", &m_pWindowData->ShowConvertMenu, NULL);
+	_bool open = true;
+	ImGui::Begin("Hi2 Tools", &open, NULL);
 
 
 	IGFD::FileDialogConfig config;
