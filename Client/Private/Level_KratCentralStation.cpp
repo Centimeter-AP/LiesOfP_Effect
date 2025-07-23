@@ -1,13 +1,13 @@
-#include "Level_GamePlay.h"
+#include "Level_KratCentralStation.h"
 #include "GameInstance.h"
 
-CLevel_GamePlay::CLevel_GamePlay(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CLevel_KratCentralStation::CLevel_KratCentralStation(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 		: CLevel { pDevice, pContext }
 {
 
 }
 
-HRESULT CLevel_GamePlay::Initialize()
+HRESULT CLevel_KratCentralStation::Initialize()
 {
 	if (FAILED(Ready_Lights()))
 		return E_FAIL;
@@ -15,19 +15,21 @@ HRESULT CLevel_GamePlay::Initialize()
 	return S_OK;
 }
 
-void CLevel_GamePlay::Update(_float fTimeDelta)
+void CLevel_KratCentralStation::Update(_float fTimeDelta)
 {
-	int a = 10;
+	if(m_pGameInstance->Key_Down(DIK_F10)) {
+		m_pGameInstance->Set_RenderCollider();
+	}
 }
 
-HRESULT CLevel_GamePlay::Render()
+HRESULT CLevel_KratCentralStation::Render()
 {
 	SetWindowText(g_hWnd, TEXT("게임플레이 레벨입니다."));
 
 	return S_OK;
 }
 
-HRESULT CLevel_GamePlay::Ready_Lights()
+HRESULT CLevel_KratCentralStation::Ready_Lights()
 {
 	LIGHT_DESC			LightDesc{};
 
@@ -75,13 +77,13 @@ HRESULT CLevel_GamePlay::Ready_Lights()
 	return S_OK;
 }
 
-CLevel_GamePlay* CLevel_GamePlay::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CLevel_KratCentralStation* CLevel_KratCentralStation::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
-	CLevel_GamePlay* pInstance = new CLevel_GamePlay(pDevice, pContext);
+	CLevel_KratCentralStation* pInstance = new CLevel_KratCentralStation(pDevice, pContext);
 
 	if (FAILED(pInstance->Initialize()))
 	{
-		MSG_BOX("Failed to Created : CLevel_GamePlay");
+		MSG_BOX("Failed to Created : CLevel_KratCentralStation");
 		Safe_Release(pInstance);
 	}
 
@@ -89,7 +91,7 @@ CLevel_GamePlay* CLevel_GamePlay::Create(ID3D11Device* pDevice, ID3D11DeviceCont
 }
 
 
-void CLevel_GamePlay::Free()
+void CLevel_KratCentralStation::Free()
 {
 	__super::Free();
 
