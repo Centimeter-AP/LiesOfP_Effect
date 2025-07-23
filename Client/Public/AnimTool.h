@@ -7,12 +7,12 @@
 
 NS_BEGIN(Client)
 
-class CJWTool final : public CGameObject
+class CAnimTool final : public CGameObject
 {
 private:
-	CJWTool(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CJWTool(const CJWTool& Prototype);
-	virtual ~CJWTool() = default;
+	CAnimTool(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CAnimTool(const CAnimTool& Prototype);
+	virtual ~CAnimTool() = default;
 
 public:
 	virtual HRESULT Initialize_Prototype();
@@ -26,7 +26,7 @@ private:
 	HRESULT Render_HiTool();
 	HRESULT Render_Hi2Tool();
 public:
-	static CJWTool* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg = nullptr);
+	static CAnimTool* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg = nullptr);
 	virtual CGameObject* Clone(void* pArg) override;
 	virtual void Free() override;
 
