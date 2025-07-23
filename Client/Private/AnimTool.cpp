@@ -1,26 +1,26 @@
-#include "JWTool.h"
+#include "AnimTool.h"
 #include "GameInstance.h"
 
 //ImGuiFileDialog g_ImGuiFileDialog;
 //ImGuiFileDialog::Instance() 이래 싱글톤으로 쓰라고 신이 말하고 감
 
-CJWTool::CJWTool(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CAnimTool::CAnimTool(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CGameObject{ pDevice, pContext }
 {
 
 }
 
-CJWTool::CJWTool(const CJWTool& Prototype)
+CAnimTool::CAnimTool(const CAnimTool& Prototype)
 	: CGameObject(Prototype)
 {
 }
 
-HRESULT CJWTool::Initialize_Prototype()
+HRESULT CAnimTool::Initialize_Prototype()
 {
 	return S_OK;
 }
 
-HRESULT CJWTool::Initialize(void* pArg)
+HRESULT CAnimTool::Initialize(void* pArg)
 {
 	if (FAILED(__super::Initialize(pArg)))
 		return E_FAIL;
@@ -29,20 +29,20 @@ HRESULT CJWTool::Initialize(void* pArg)
 	return S_OK;
 }
 
-void CJWTool::Priority_Update(_float fTimeDelta)
+void CAnimTool::Priority_Update(_float fTimeDelta)
 {
 
 }
 
-void CJWTool::Update(_float fTimeDelta)
+void CAnimTool::Update(_float fTimeDelta)
 {
 }
 
-void CJWTool::Late_Update(_float fTimeDelta)
+void CAnimTool::Late_Update(_float fTimeDelta)
 {
 }
 
-HRESULT CJWTool::Render()
+HRESULT CAnimTool::Render()
 {
 	if (FAILED(Render_HiTool()))
 		return E_FAIL;
@@ -53,7 +53,7 @@ HRESULT CJWTool::Render()
 	return S_OK;
 }
 
-HRESULT CJWTool::Render_HiTool()
+HRESULT CAnimTool::Render_HiTool()
 {
 	SetNextWindowSize(ImVec2(200, 300));
 	_bool open = true;
@@ -88,7 +88,7 @@ HRESULT CJWTool::Render_HiTool()
 	return S_OK;
 }
 
-HRESULT CJWTool::Render_Hi2Tool()
+HRESULT CAnimTool::Render_Hi2Tool()
 {
 	SetNextWindowSize(ImVec2(200, 300));
 	_bool open = true;
@@ -105,26 +105,26 @@ HRESULT CJWTool::Render_Hi2Tool()
 	return S_OK;
 }
 
-CJWTool* CJWTool::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg)
+CAnimTool* CAnimTool::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, void* pArg)
 {
-	CJWTool* pInstance = new CJWTool(pDevice, pContext);
+	CAnimTool* pInstance = new CAnimTool(pDevice, pContext);
 
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
-		MSG_BOX("Failed to Created : CJWTool");
+		MSG_BOX("Failed to Created : CAnimTool");
 		Safe_Release(pInstance);
 	}
 
 	return pInstance;
 }
 
-CGameObject* CJWTool::Clone(void* pArg)
+CGameObject* CAnimTool::Clone(void* pArg)
 {
-	CJWTool* pInstance = new CJWTool(*this);
+	CAnimTool* pInstance = new CAnimTool(*this);
 
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
-		MSG_BOX("Failed to Cloned : CJWTool");
+		MSG_BOX("Failed to Cloned : CAnimTool");
 		Safe_Release(pInstance);
 	}
 
@@ -132,7 +132,7 @@ CGameObject* CJWTool::Clone(void* pArg)
 }
 
 
-void CJWTool::Free()
+void CAnimTool::Free()
 {
 	__super::Free();
 
