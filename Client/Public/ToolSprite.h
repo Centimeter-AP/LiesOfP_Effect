@@ -6,12 +6,12 @@
 
 NS_BEGIN(Client)
 
-class CTestSpirteEffect final : public CSpriteEffect
+class CToolSpirte final : public CSpriteEffect
 {
 private:
-	CTestSpirteEffect(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CTestSpirteEffect(const CTestSpirteEffect& Prototype);
-	virtual ~CTestSpirteEffect() = default;
+	CToolSpirte(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CToolSpirte(const CToolSpirte& Prototype);
+	virtual ~CToolSpirte() = default;
 
 public:
 	virtual HRESULT Initialize_Prototype();
@@ -27,7 +27,7 @@ private:
 
 
 public:
-	static CTestSpirteEffect* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	static CToolSpirte* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual CGameObject* Clone(void* pArg) override;
 	virtual void Free() override;
 

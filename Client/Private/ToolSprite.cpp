@@ -1,32 +1,27 @@
-#include "TestSpirteEffect.h"
+#include "ToolSprite.h"
 
 #include "GameInstance.h"
 
-CTestSpirteEffect::CTestSpirteEffect(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CToolSpirte::CToolSpirte(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 	: CSpriteEffect{ pDevice, pContext }
 {
 
 }
 
-CTestSpirteEffect::CTestSpirteEffect(const CTestSpirteEffect& Prototype)
+CToolSpirte::CToolSpirte(const CToolSpirte& Prototype)
 	: CSpriteEffect( Prototype )
 {
 
 }
 
-HRESULT CTestSpirteEffect::Initialize_Prototype()
+HRESULT CToolSpirte::Initialize_Prototype()
 {
 	return S_OK;
 }
 
-HRESULT CTestSpirteEffect::Initialize(void* pArg)
+HRESULT CToolSpirte::Initialize(void* pArg)
 {
-	CGameObject::GAMEOBJECT_DESC			Desc{};
-
-	Desc.fRotationPerSec = 0.f;
-	Desc.fSpeedPerSec = 0.f;
-
-	if (FAILED(__super::Initialize(&Desc)))
+	if (FAILED(__super::Initialize(pArg)))
 		return E_FAIL;
 
 	if (FAILED(Ready_Components()))
@@ -36,24 +31,24 @@ HRESULT CTestSpirteEffect::Initialize(void* pArg)
 	return S_OK;
 }
 
-void CTestSpirteEffect::Priority_Update(_float fTimeDelta)
+void CToolSpirte::Priority_Update(_float fTimeDelta)
 {
 
 }
 
-void CTestSpirteEffect::Update(_float fTimeDelta)
+void CToolSpirte::Update(_float fTimeDelta)
 {
 	m_pTransformCom->Get_Scaled();
 	m_pTransformCom->Scaling();
 	return ;
 }
 
-void CTestSpirteEffect::Late_Update(_float fTimeDelta)
+void CToolSpirte::Late_Update(_float fTimeDelta)
 {
 	m_pGameInstance->Add_RenderGroup(RENDERGROUP::RG_BLEND, this);
 }
 
-HRESULT CTestSpirteEffect::Render()
+HRESULT CToolSpirte::Render()
 {
 	if (FAILED(Bind_ShaderResources()))
 		return E_FAIL;
@@ -70,7 +65,7 @@ HRESULT CTestSpirteEffect::Render()
 	return S_OK;
 }
 
-HRESULT CTestSpirteEffect::Ready_Components()
+HRESULT CToolSpirte::Ready_Components()
 {
 	/* For.Com_Shader */
 	if (FAILED(__super::Add_Component(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_Component_Shader_SpriteEffect"),
@@ -90,7 +85,7 @@ HRESULT CTestSpirteEffect::Ready_Components()
 	return S_OK;
 }
 
-HRESULT CTestSpirteEffect::Bind_ShaderResources()
+HRESULT CToolSpirte::Bind_ShaderResources()
 {
 	if (FAILED(m_pTransformCom->Bind_ShaderResource(m_pShaderCom, "g_WorldMatrix")))
 		return E_FAIL;
@@ -112,9 +107,9 @@ HRESULT CTestSpirteEffect::Bind_ShaderResources()
 	return S_OK;
 }
 
-CTestSpirteEffect* CTestSpirteEffect::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CToolSpirte* CToolSpirte::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
-	CTestSpirteEffect* pInstance = new CTestSpirteEffect(pDevice, pContext);
+	CToolSpirte* pInstance = new CToolSpirte(pDevice, pContext);
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
@@ -125,20 +120,20 @@ CTestSpirteEffect* CTestSpirteEffect::Create(ID3D11Device* pDevice, ID3D11Device
 	return pInstance;
 }
 
-CGameObject* CTestSpirteEffect::Clone(void* pArg)
+CGameObject* CToolSpirte::Clone(void* pArg)
 {
-	CTestSpirteEffect* pInstance = new CTestSpirteEffect(*this);
+	CToolSpirte* pInstance = new CToolSpirte(*this);
 
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
-		MSG_BOX("Failed to Cloned : CTestSpirteEffect");
+		MSG_BOX("Failed to Cloned : CToolSpirte");
 		Safe_Release(pInstance);
 	}
 
 	return pInstance;
 }
 
-void CTestSpirteEffect::Free()
+void CToolSpirte::Free()
 {
 	__super::Free();
 
