@@ -21,7 +21,7 @@ HRESULT CYGCapsule::Initialize_Prototype()
 HRESULT CYGCapsule::Initialize(void* pArg)
 {
 	CGameObject::GAMEOBJECT_DESC _desc{};
-	lstrcpy(_desc.szName, TEXT("YGMonster"));
+	lstrcpy(_desc.szName, TEXT("YGCapsule"));
 	_desc.fRotationPerSec = 8.f;
 	_desc.fSpeedPerSec = 10.f;
 
@@ -33,8 +33,9 @@ HRESULT CYGCapsule::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	_fvector vPos{ 0.0f, 0.f, 5.0f, 1.0f };
+	_fvector vPos{-20.0f, 0.f, 10.0f, 1.0f };
 	m_pTransformCom->Set_State(STATE::POSITION, vPos);
+	m_pTransformCom->Rotation(0.f, XMConvertToRadians(180.f), 0.f);
 
 	// Tranform위치를 이동해준 뒤 콜라이더를 생성해서 맨 처음 시작할때 충돌안 됨
 	if (FAILED(Ready_Collider())) {
@@ -125,7 +126,7 @@ HRESULT CYGCapsule::Bind_ShaderResources()
 
 void CYGCapsule::On_CollisionEnter(CGameObject* pOther)
 {
-	printf("몬스터 충돌 시작!\n");
+	printf("YGCapsule 충돌 시작!\n");
 #ifdef _DEBUG
 	m_pPhysXActorCom->Set_ColliderColor(Colors::Red);
 #endif
@@ -137,7 +138,7 @@ void CYGCapsule::On_CollisionStay(CGameObject* pOther)
 
 void CYGCapsule::On_CollisionExit(CGameObject* pOther)
 {
-	printf("몬스터 충돌 종료!\n");
+	printf("YGCapsule 충돌 종료!\n");
 #ifdef _DEBUG
 	m_pPhysXActorCom->Set_ColliderColor(Colors::Green);
 #endif
@@ -145,7 +146,7 @@ void CYGCapsule::On_CollisionExit(CGameObject* pOther)
 
 void CYGCapsule::On_Hit(CGameObject* pOther)
 {
-	wprintf(L"YGMonster Hit: %s\n", pOther->Get_Name().c_str());
+	wprintf(L"YGCapsule Hit: %s\n", pOther->Get_Name().c_str());
 }
 
 HRESULT CYGCapsule::Ready_Components()
