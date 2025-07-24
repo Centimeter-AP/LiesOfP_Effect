@@ -10,12 +10,18 @@ NS_END
 
 NS_BEGIN(Client)
 
-class CStaticMesh final : public CGameObject
+class CMapToolObject final : public CGameObject
 {
+public:
+	typedef struct tagMapToolObjectDesc : public CGameObject::GAMEOBJECT_DESC
+	{
+		_tchar		szModelPrototypeTag[MAX_PATH];
+	}MAPTOOLOBJ_DESC;
+
 private:
-	CStaticMesh(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
-	CStaticMesh(const CStaticMesh& Prototype);
-	virtual ~CStaticMesh() = default;
+	CMapToolObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	CMapToolObject(const CMapToolObject& Prototype);
+	virtual ~CMapToolObject() = default;
 
 public:
 	virtual HRESULT Initialize_Prototype();
@@ -25,16 +31,24 @@ public:
 	virtual void Late_Update(_float fTimeDelta);
 	virtual HRESULT Render();
 
+public:
+	const wstring* Get_ModelPrototypeTag() const {
+		return &m_ModelPrototypeTag;
+	}
+
+private:
+	wstring m_ModelPrototypeTag = {};
+
 private:
 	CShader* m_pShaderCom = { nullptr };
 	CModel* m_pModelCom = { nullptr };
 
 private:
-	HRESULT Ready_Components();
+	HRESULT Ready_Components(void* pArg);
 	HRESULT Bind_ShaderResources();
 
 public:
-	static CStaticMesh* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
+	static CMapToolObject* Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	virtual CGameObject* Clone(void* pArg) override;
 	virtual void Free() override;
 
