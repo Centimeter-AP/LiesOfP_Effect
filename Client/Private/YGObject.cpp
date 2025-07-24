@@ -36,6 +36,8 @@ HRESULT CYGObject::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
+	Update_ColliderPos();
+
 	return S_OK;
 }
 
@@ -82,23 +84,7 @@ void CYGObject::Priority_Update(_float fTimeDelta)
 
 void CYGObject::Update(_float fTimeDelta)
 {
-	// 1. 월드 행렬 가져오기
-	_matrix worldMatrix = m_pTransformCom->Get_WorldMatrix();
-
-	// 2. 위치 추출
-	_float4 vPos;
-	XMStoreFloat4(&vPos, worldMatrix.r[3]);
-
-	PxVec3 pos(vPos.x, vPos.y, vPos.z);
-	pos.y += 0.5f;
-
-	XMVECTOR boneQuat = XMQuaternionRotationMatrix(worldMatrix);
-	XMFLOAT4 fQuat;
-	XMStoreFloat4(&fQuat, boneQuat);
-	PxQuat rot = PxQuat(fQuat.x, fQuat.y, fQuat.z, fQuat.w);
-
-	// 4. PhysX Transform 적용
-	m_pPhysXActorCom->Set_Transform(PxTransform(pos, rot));
+	Update_ColliderPos();
 }
 
 void CYGObject::Late_Update(_float fTimeDelta)
@@ -167,6 +153,7 @@ HRESULT CYGObject::Bind_ShaderResources()
 
 void CYGObject::On_CollisionEnter(CGameObject* pOther)
 {
+	printf("플레이어 충돌!\n");
 }
 
 void CYGObject::On_CollisionStay(CGameObject* pOther)
@@ -205,7 +192,6 @@ HRESULT CYGObject::Ready_Collider()
 	{
 		// 피오나 몸체가 2번째 메쉬라서
 		_uint numVertices = m_pModelCom->Get_Mesh_NumVertices(2);
-		_uint numIndices = m_pModelCom->Get_Mesh_NumIndices(2);
 
 		vector<PxVec3> physxVertices;
 		physxVertices.reserve(numVertices);
@@ -216,14 +202,6 @@ HRESULT CYGObject::Ready_Collider()
 			const _float3& v = pVertexPositions[i];
 			physxVertices.emplace_back(v.x, v.y, v.z);
 		}
-
-		// 2. 인덱스 복사
-		const _uint* pIndices = m_pModelCom->Get_Mesh_pIndices(2);
-		vector<PxU32> physxIndices;
-		physxIndices.reserve(numIndices);
-
-		for (_uint i = 0; i < numIndices; ++i)
-			physxIndices.push_back(static_cast<PxU32>(pIndices[i]));
 
 		// 3. Transform에서 S, R, T 분리
 		XMVECTOR S, R, T;
@@ -238,8 +216,14 @@ HRESULT CYGObject::Ready_Collider()
 		PxMeshScale meshScale(scaleVec);
 
 		PxCapsuleGeometry  geom = m_pGameInstance->CookCapsuleGeometry(physxVertices.data(), numVertices, 1.f);
-		m_pPhysXActorCom->Create_Collision(m_pGameInstance->GetPhysics(),geom, pose, m_pGameInstance->GetMaterial(L"Default"),WorldFilter::ANIMAL);
+		m_pPhysXActorCom->Create_Collision(m_pGameInstance->GetPhysics(), geom, pose, m_pGameInstance->GetMaterial(L"Default"));
+		m_pPhysXActorCom->Set_ShapeFlag(true, false, true);
 
+		PxFilterData filterData{};
+		filterData.word0 = WORLDFILTER::FILTER_PLAYERBODY;
+		filterData.word1 = WORLDFILTER::FILTER_MONSTERBODY;
+		m_pPhysXActorCom->Set_SimulationFilterData(filterData);
+		m_pPhysXActorCom->Set_Owner(this);
 		m_pGameInstance->Get_Scene()->addActor(*m_pPhysXActorCom->Get_Actor());
 	}
 	else
@@ -249,6 +233,26 @@ HRESULT CYGObject::Ready_Collider()
 
 
 	return S_OK;
+}
+
+void CYGObject::Update_ColliderPos()
+{	// 1. 월드 행렬 가져오기
+	_matrix worldMatrix = m_pTransformCom->Get_WorldMatrix();
+
+	// 2. 위치 추출
+	_float4 vPos;
+	XMStoreFloat4(&vPos, worldMatrix.r[3]);
+
+	PxVec3 pos(vPos.x, vPos.y, vPos.z);
+	pos.y += 0.5f;
+
+	XMVECTOR boneQuat = XMQuaternionRotationMatrix(worldMatrix);
+	XMFLOAT4 fQuat;
+	XMStoreFloat4(&fQuat, boneQuat);
+	PxQuat rot = PxQuat(fQuat.x, fQuat.y, fQuat.z, fQuat.w);
+
+	// 4. PhysX Transform 적용
+	m_pPhysXActorCom->Set_Transform(PxTransform(pos, rot));
 }
 
 CYGObject* CYGObject::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
