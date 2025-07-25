@@ -1,26 +1,27 @@
-#include "YGMonster.h"
+#include "YGShpere.h"
 
 #include "GameInstance.h"
+#include "PhysX_IgnoreSelfCallback.h"
 
-CYGMonster::CYGMonster(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CYGShpere::CYGShpere(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
     : CGameObject{ pDevice, pContext }
 {
 }
 
-CYGMonster::CYGMonster(const CYGMonster& Prototype)
+CYGShpere::CYGShpere(const CYGShpere& Prototype)
     : CGameObject(Prototype)
 {
 }
 
-HRESULT CYGMonster::Initialize_Prototype()
+HRESULT CYGShpere::Initialize_Prototype()
 {
     return S_OK;
 }
 
-HRESULT CYGMonster::Initialize(void* pArg)
+HRESULT CYGShpere::Initialize(void* pArg)
 {
 	CGameObject::GAMEOBJECT_DESC _desc{};
-	lstrcpy(_desc.szName, TEXT("YGMonster"));
+	lstrcpy(_desc.szName, TEXT("YGBox"));
 	_desc.fRotationPerSec = 8.f;
 	_desc.fSpeedPerSec = 10.f;
 
@@ -32,18 +33,23 @@ HRESULT CYGMonster::Initialize(void* pArg)
 		return E_FAIL;
 	}
 
-	_fvector vPos{ 0.0f, 0.f, 5.0f, 1.0f };
+	_fvector vPos{ 20.0f, 0.f, 10.0f, 1.0f };
 	m_pTransformCom->Set_State(STATE::POSITION, vPos);
+	m_pTransformCom->Rotation(0.f, XMConvertToRadians(180.f),0.f);
 
 	// Tranform위치를 이동해준 뒤 콜라이더를 생성해서 맨 처음 시작할때 충돌안 됨
 	if (FAILED(Ready_Collider())) {
 		return E_FAIL;
 	}
 
+#ifdef _DEBUG
+	m_pPhysXActorCom->Set_ColliderColor(Colors::Green);
+#endif
+
 	return S_OK;
 }
 
-void CYGMonster::Priority_Update(_float fTimeDelta)
+void CYGShpere::Priority_Update(_float fTimeDelta)
 {
 	if (m_bDead) {
 		PxScene* pScene = m_pGameInstance->Get_Scene();
@@ -56,12 +62,12 @@ void CYGMonster::Priority_Update(_float fTimeDelta)
 
 }
 
-void CYGMonster::Update(_float fTimeDelta)
+void CYGShpere::Update(_float fTimeDelta)
 {
-	Update_ColliderPos();
+
 }
 
-void CYGMonster::Late_Update(_float fTimeDelta)
+void CYGShpere::Late_Update(_float fTimeDelta)
 {
 	//if (m_pGameInstance->Is_In_Frustum(m_pPhysXActor)) {
 	//	
@@ -71,7 +77,7 @@ void CYGMonster::Late_Update(_float fTimeDelta)
 	m_pGameInstance->Add_RenderGroup(RENDERGROUP::RG_NONBLEND, this);
 }
 
-HRESULT CYGMonster::Render()
+HRESULT CYGShpere::Render()
 {
 	if (FAILED(Bind_ShaderResources()))
 		return E_FAIL;
@@ -95,14 +101,6 @@ HRESULT CYGMonster::Render()
 #ifdef _DEBUG
 	if (m_pGameInstance->Get_RenderCollider()) {
 		m_pGameInstance->Add_DebugComponent(m_pPhysXActorCom);
-
-		DEBUGRAY_DATA _data{};
-		_data.vStartPos = m_pPhysXActorCom->Get_Actor()->getGlobalPose().p;
-		_data.vDirection = PxVec3(0.f, 1.f, 0.f);
-		_data.fRayLength = 10.f;
-		_data.bIsHit = true;
-		_data.vHitPos = _data.vStartPos + _data.vDirection.getNormalized() * _data.fRayLength;
-		m_pPhysXActorCom->Add_RenderRay(_data);
 	}
 #endif
 
@@ -113,7 +111,7 @@ HRESULT CYGMonster::Render()
 
 
 
-HRESULT CYGMonster::Bind_ShaderResources()
+HRESULT CYGShpere::Bind_ShaderResources()
 {
 	if (FAILED(m_pShaderCom->Bind_Matrix("g_WorldMatrix", &m_pTransformCom->Get_World4x4())))
 		return E_FAIL;
@@ -125,24 +123,32 @@ HRESULT CYGMonster::Bind_ShaderResources()
 	return S_OK;
 }
 
-void CYGMonster::On_CollisionEnter(CGameObject* pOther)
+void CYGShpere::On_CollisionEnter(CGameObject* pOther)
 {
-	printf("몬스터 충돌!\n");
+	printf("YGBox 충돌 시작!\n");
+#ifdef _DEBUG
+	m_pPhysXActorCom->Set_ColliderColor(Colors::Red);
+#endif
 }
 
-void CYGMonster::On_CollisionStay(CGameObject* pOther)
-{
-}
-
-void CYGMonster::On_CollisionExit(CGameObject* pOther)
-{
-}
-
-void CYGMonster::On_Hit(_int iDamage, _float3 HitPos)
+void CYGShpere::On_CollisionStay(CGameObject* pOther)
 {
 }
 
-HRESULT CYGMonster::Ready_Components()
+void CYGShpere::On_CollisionExit(CGameObject* pOther)
+{
+	printf("YGBox 충돌 종료!\n");
+#ifdef _DEBUG
+	m_pPhysXActorCom->Set_ColliderColor(Colors::Green);
+#endif
+}
+
+void CYGShpere::On_Hit(CGameObject* pOther)
+{
+	wprintf(L"YGBox Hit: %s\n", pOther->Get_Name().c_str());
+}
+
+HRESULT CYGShpere::Ready_Components()
 {
 	/* For.Com_Shader */
 	if (FAILED(__super::Add_Component(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_Component_Shader_VtxMesh"),
@@ -154,14 +160,15 @@ HRESULT CYGMonster::Ready_Components()
 		return E_FAIL;
 
 	/* For.Com_PhysX */
-	if (FAILED(__super::Add_Component(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_Component_PhysX_Kinematic"), TEXT("Com_PhysX"), reinterpret_cast<CComponent**>(&m_pPhysXActorCom))))
+	if (FAILED(__super::Add_Component(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_Component_PhysX_Static"), TEXT("Com_PhysX"), reinterpret_cast<CComponent**>(&m_pPhysXActorCom))))
 		return E_FAIL;
 
 	return S_OK;
 }
 
-HRESULT CYGMonster::Ready_Collider()
+HRESULT CYGShpere::Ready_Collider()
 {
+
 	if (m_pModelCom)
 	{
 		// 피오나 몸체가 2번째 메쉬라서
@@ -186,10 +193,14 @@ HRESULT CYGMonster::Ready_Collider()
 		PxQuat rotationQuat = PxQuat(XMVectorGetX(R), XMVectorGetY(R), XMVectorGetZ(R), XMVectorGetW(R));
 		PxVec3 positionVec = PxVec3(XMVectorGetX(T), XMVectorGetY(T), XMVectorGetZ(T));
 
+		// **************************
+		// 플레이어 상자 Offset 필요함
+		positionVec.y += 0.5f;
+
 		PxTransform pose(positionVec, rotationQuat);
 		PxMeshScale meshScale(scaleVec);
 
-		PxCapsuleGeometry  geom = m_pGameInstance->CookCapsuleGeometry(physxVertices.data(), numVertices, 1.f);
+		PxSphereGeometry  geom = m_pGameInstance->CookSphereGeometry(physxVertices.data(), numVertices, 1.f);
 		m_pPhysXActorCom->Create_Collision(m_pGameInstance->GetPhysics(), geom, pose, m_pGameInstance->GetMaterial(L"Default"));
 		m_pPhysXActorCom->Set_ShapeFlag(true, false, true);
 
@@ -197,6 +208,7 @@ HRESULT CYGMonster::Ready_Collider()
 		filterData.word0 = WORLDFILTER::FILTER_MONSTERBODY;
 		filterData.word1 = WORLDFILTER::FILTER_PLAYERBODY;
 		m_pPhysXActorCom->Set_SimulationFilterData(filterData);
+		m_pPhysXActorCom->Set_QueryFilterData(filterData);
 		m_pPhysXActorCom->Set_Owner(this);
 		m_pGameInstance->Get_Scene()->addActor(*m_pPhysXActorCom->Get_Actor());
 	}
@@ -209,53 +221,33 @@ HRESULT CYGMonster::Ready_Collider()
 	return S_OK;
 }
 
-void CYGMonster::Update_ColliderPos()
-{	// 1. 월드 행렬 가져오기
-	_matrix worldMatrix = m_pTransformCom->Get_WorldMatrix();
-
-	// 2. 위치 추출
-	_float4 vPos;
-	XMStoreFloat4(&vPos, worldMatrix.r[3]);
-
-	PxVec3 pos(vPos.x, vPos.y, vPos.z);
-	pos.y += 0.5f;
-
-	XMVECTOR boneQuat = XMQuaternionRotationMatrix(worldMatrix);
-	XMFLOAT4 fQuat;
-	XMStoreFloat4(&fQuat, boneQuat);
-	PxQuat rot = PxQuat(fQuat.x, fQuat.y, fQuat.z, fQuat.w);
-
-	// 4. PhysX Transform 적용
-	m_pPhysXActorCom->Set_Transform(PxTransform(pos, rot));
-}
-
-CYGMonster* CYGMonster::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
+CYGShpere* CYGShpere::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
-	CYGMonster* pInstance = new CYGMonster(pDevice, pContext);
+	CYGShpere* pInstance = new CYGShpere(pDevice, pContext);
 
 	if (FAILED(pInstance->Initialize_Prototype()))
 	{
-		MSG_BOX("Failed to Created : CYGMonster");
+		MSG_BOX("Failed to Created : CYGShpere");
 		Safe_Release(pInstance);
 	}
 
 	return pInstance;
 }
 
-CGameObject* CYGMonster::Clone(void* pArg)
+CGameObject* CYGShpere::Clone(void* pArg)
 {
-	CYGMonster* pInstance = new CYGMonster(*this);
+	CYGShpere* pInstance = new CYGShpere(*this);
 
 	if (FAILED(pInstance->Initialize(pArg)))
 	{
-		MSG_BOX("Failed to Cloned : CYGMonster");
+		MSG_BOX("Failed to Cloned : CYGShpere");
 		Safe_Release(pInstance);
 	}
 
 	return pInstance;
 }
 
-void CYGMonster::Free()
+void CYGShpere::Free()
 {
 	__super::Free();
 
