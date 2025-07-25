@@ -101,3 +101,18 @@ static _float Compute_TriangleArea(const _float3& A, const _float3& B, const _fl
     _vector len = XMVector3Length(cross);
     return 0.5f * XMVectorGetX(len);
 }
+
+/* [ 쿼터니언을 xyz로 표기 ] */
+static _float3 QuaternionToEuler(_fvector q)
+{
+    _matrix mat = XMMatrixRotationQuaternion(q);
+
+    _float4x4 fmat;
+    XMStoreFloat4x4(&fmat, mat);
+
+    _float pitch = asinf(-fmat._32);
+    _float yaw = atan2f(fmat._31, fmat._33);
+    _float roll = atan2f(fmat._12, fmat._22);
+
+    return _float3(pitch, yaw, roll); // radian 기준
+}
