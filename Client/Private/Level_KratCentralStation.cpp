@@ -127,7 +127,7 @@ HRESULT CLevel_KratCentralStation::Ready_Layer_StaticMesh(const _wstring strLaye
 HRESULT CLevel_KratCentralStation::Ready_Layer_Sky(const _wstring strLayerTag)
 {
 	if (FAILED(m_pGameInstance->Add_GameObject(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_GameObject_Sky"),
-		ENUM_CLASS(LEVEL::JW), strLayerTag)))
+		ENUM_CLASS(LEVEL::KRAT_CENTERAL_STATION), strLayerTag)))
 		return E_FAIL;
 
 	return S_OK;
