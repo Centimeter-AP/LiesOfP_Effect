@@ -1,7 +1,7 @@
 #include "Engine_Shader_Defines.hlsli"
 
 matrix g_WorldMatrix, g_ViewMatrix, g_ProjMatrix;
-texture2D g_Texture;
+Texture2D g_Texture;
 vector g_vCamPosition;
 
 struct VS_IN
