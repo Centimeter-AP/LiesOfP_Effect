@@ -12,22 +12,6 @@ CHP_Bar::CHP_Bar(const CHP_Bar& Prototype)
 {
 }
 
-json CHP_Bar::Serialize()
-{
-	json j = __super::Serialize();
-
-	
-
-	return j;
-}
-
-void CHP_Bar::Deserialize(const json& j)
-{
-	__super::Deserialize(j);
-
-	
-}
-
 HRESULT CHP_Bar::Initialize_Prototype()
 {
 	return S_OK;
@@ -123,6 +107,9 @@ HRESULT CHP_Bar::Bind_ShaderResources()
 	if (FAILED(m_pBackTextureCom->Bind_ShaderResource(m_pShaderCom, "g_BackgroundTexture", 0)))
 		return E_FAIL;
 
+	if (FAILED(m_pGradationCom->Bind_ShaderResource(m_pShaderCom, "g_GradationTexture", 0)))
+		return E_FAIL;
+
 	if (FAILED(m_pShaderCom->Bind_RawValue("g_BarRatio", &m_fRatio, sizeof(_float))))
 		return E_FAIL;
 
@@ -150,23 +137,16 @@ HRESULT CHP_Bar::Ready_Component(const wstring& strTextureTag)
 		TEXT("Com_Texture_Back"), reinterpret_cast<CComponent**>(&m_pBackTextureCom))))
 		return E_FAIL;
 
-	return S_OK;
-}
-
-HRESULT CHP_Bar::Ready_Components_File(const wstring& strTextureTag)
-{
-	/* For.Com_Texture */
-	if (FAILED(__super::Replace_Component(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_Component_Texture_Bar_Border"),
-		TEXT("Com_Texture"), reinterpret_cast<CComponent**>(&m_pTextureCom))))
-		return E_FAIL;
 
 	/* For.Com_Texture */
-	if (FAILED(__super::Replace_Component(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_Component_Texture_Bar_Background"),
-		TEXT("Com_Texture_Back"), reinterpret_cast<CComponent**>(&m_pBackTextureCom))))
+	if (FAILED(__super::Replace_Component(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_Component_Texture_Bar_Gradation"),
+		TEXT("Com_Texture_Gradation"), reinterpret_cast<CComponent**>(&m_pGradationCom))))
 		return E_FAIL;
 
 	return S_OK;
 }
+
+
 
 CHP_Bar* CHP_Bar::Create(ID3D11Device* pDevice, ID3D11DeviceContext* pContext)
 {
@@ -199,5 +179,5 @@ void CHP_Bar::Free()
 	__super::Free();
 
 	Safe_Release(m_pBackTextureCom);
-
+	Safe_Release(m_pGradationCom);
 }

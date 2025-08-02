@@ -19,9 +19,6 @@ private:
 	CHP_Bar(const CHP_Bar& Prototype);
 	virtual ~CHP_Bar() = default;
 
-public:
-	virtual json Serialize();
-	virtual void Deserialize(const json& j);
 
 public:
 	virtual HRESULT Initialize_Prototype();
@@ -34,10 +31,11 @@ public:
 private:
 	HRESULT Bind_ShaderResources();
 	HRESULT Ready_Component(const wstring& strTextureTag);
-	HRESULT Ready_Components_File(const wstring& strTextureTag);
+	
 
 private:
 	CTexture* m_pBackTextureCom = { nullptr };
+	CTexture* m_pGradationCom = { nullptr };
 
 private:
 	_int m_iCurrentHP = {};
