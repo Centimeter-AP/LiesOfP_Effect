@@ -1,5 +1,5 @@
 #pragma once
-#include "GameObject.h"
+#include "Decal.h"
 
 #include "Client_Defines.h"
 
@@ -11,17 +11,8 @@ NS_END
 
 NS_BEGIN(Client)
 
-class CDecalToolObject final : public CGameObject
+class CDecalToolObject final : public CDecal
 {
-private:
-	enum class TEXTURE_TYPE
-	{
-		ARMT,
-		N,
-		BC,
-		END
-	};
-
 private:
 	CDecalToolObject(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CDecalToolObject(const CDecalToolObject& Prototype);
@@ -36,11 +27,7 @@ public:
 	virtual HRESULT Render()override;
 
 private:
-	CShader* m_pShaderCom = { nullptr };
-	CTexture* m_pTextureCom[ENUM_CLASS(TEXTURE_TYPE::END)] = {nullptr};
-	CVIBuffer_VolumeMesh* m_pVIBufferCom = { nullptr };
-private:
-	HRESULT Ready_Components();
+	virtual HRESULT Ready_Components() override;
 	HRESULT Bind_ShaderResources();
 
 public:
