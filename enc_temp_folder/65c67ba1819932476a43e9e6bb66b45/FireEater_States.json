@@ -1,0 +1,12 @@
+{
+    "Controllers": [
+        "FireEater_Default"
+    ],
+    "OverrideControllers": [
+        {
+            "Controller": "FireEater_Default",
+            "Name": "Phase2",
+            "States": []
+        }
+    ]
+}
