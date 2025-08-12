@@ -6,10 +6,12 @@ matrix g_WorldMatrixInv;
 matrix g_ProjMatrixInv;
 matrix g_ViewMatrixInv;
 
-//float2 g_InvScreenSize = float2(1.f / 1600.f, 1.f / 900.f);
-
 Texture2D g_DepthTexture;
-Texture2D g_Texture;
+
+Texture2D g_ARMT;
+Texture2D g_N;
+Texture2D g_BC;
+
 
 struct VS_IN
 {
@@ -19,7 +21,6 @@ struct VS_IN
 struct VS_OUT
 {
     float4 vPosition : SV_POSITION;
-    float2 vTexcoord : TEXCOORD0;
 };
 
 VS_OUT VS_DECAL(VS_IN In)
@@ -33,30 +34,36 @@ VS_OUT VS_DECAL(VS_IN In)
     matWVP = mul(matWV, g_ProjMatrix);
     
     float4 ProjPos = mul(vector(In.vPosition, 1.f), matWVP);
-    
     Out.vPosition = ProjPos;
-    Out.vTexcoord.x = (ProjPos.x / ProjPos.w) * 0.5f + 0.5f; // -1~1 -> 0~1
-    Out.vTexcoord.y = (ProjPos.y / ProjPos.w) * -0.5f + 0.5f; // -1~1 -> 0~1
     
     return Out;
 }
 
-struct PS_OUT
+struct PS_IN
 {
-    float4 vDecal : SV_Target0;
+    float4 vPosition : SV_POSITION;
 };
 
-PS_OUT PS_DECAL(VS_OUT In)
+struct PS_OUT
+{
+    float4 vARMT : SV_Target0;
+    float4 vN : SV_Target1;
+    float4 vBC : SV_Target2;
+};
+
+PS_OUT PS_DECAL(PS_IN In)
 {
     PS_OUT Out;
 
-    vector vDepthDesc = g_DepthTexture.Sample(DefaultSampler, In.vTexcoord);
+    float2 vUV = In.vPosition.xy / float2(1600.f, 900.f); //이것으로 해결했음 으아아악
+    
+    vector vDepthDesc = g_DepthTexture.Sample(DefaultSampler, vUV);
     float fViewZ = vDepthDesc.y * 1000.f; //(Near~Far)
     
     vector vPosition;
 
-    vPosition.x = In.vTexcoord.x * 2.f - 1.f;
-    vPosition.y = In.vTexcoord.y * -2.f + 1.f;
+    vPosition.x = vUV.x * 2.f - 1.f;
+    vPosition.y = vUV.y * -2.f + 1.f;
     vPosition.z = vDepthDesc.x; //투영 스페이스의 깊이(0~1)
     vPosition.w = 1.f;
 
@@ -64,25 +71,22 @@ PS_OUT PS_DECAL(VS_OUT In)
     
     vPosition = mul(vPosition, g_ProjMatrixInv); //투영 역행렬
     vPosition = mul(vPosition, g_ViewMatrixInv); //뷰 역행렬
+    
     //월드로 왔음
-
+    
     // 데칼 로컬 공간으로 변환
     float3 vLocalPos = mul(float4(vPosition.xyz, 1.f), g_WorldMatrixInv).xyz;
-
-    // 데칼 범위 바깥이면 버리기
-    //if (any(abs(vLocalPos) > 0.5f))
-    //    discard;
+    
+    //일정 각도이상 기울어진 표면은 데칼을 적용하지 않음 
     
     clip(0.5 - abs(vLocalPos.xyz));
 
     // 텍스처 좌표 계산 (0 ~ 1)
-    //float2 vTexcoord = vLocalPos.xz + 0.5f;
-    //float4 vColor = g_Texture.Sample(DefaultSampler, vTexcoord);
-    //Out.vDecal = vColor;
+    float2 vTexcoord = vLocalPos.xz + 0.5f;
     
-    // 마젠타 색상으로 고정 출력
-    float4 magentaColor = float4(1.f, 0.f, 1.f, 1.f);
-    Out.vDecal = magentaColor;
+    Out.vARMT = g_ARMT.Sample(DefaultSampler, vTexcoord);
+    Out.vN = g_N.Sample(DefaultSampler, vTexcoord);
+    Out.vBC = g_BC.Sample(DefaultSampler, vTexcoord);
     
     return Out;
 }
@@ -93,15 +97,17 @@ struct VS_OUT_DEBUG
 };
 
 VS_OUT_DEBUG VS_DEBUG(VS_IN In)
-{
+{ 
     VS_OUT_DEBUG Out;
-    float4 worldPos = mul(float4(In.vPosition, 1.f), g_WorldMatrix);
-    Out.vPosition = mul(worldPos, g_ViewMatrix);
-    Out.vPosition = mul(Out.vPosition, g_ProjMatrix);
+    matrix matWV, matWVP;
+    matWV = mul(g_WorldMatrix, g_ViewMatrix);
+    matWVP = mul(matWV, g_ProjMatrix);
+    float4 ProjPos = mul(vector(In.vPosition, 1.f), matWVP);
+    Out.vPosition = ProjPos;
     return Out;
 }
 
-float4 PS_DEBUG(VS_OUT_DEBUG In) : SV_Target
+float4 PS_DEBUG(VS_OUT_DEBUG In) : SV_Target3
 {
     return float4(1.f, 0.f, 0.f, 1.f); // 빨간 선
 }
@@ -113,7 +119,7 @@ technique11 DefaultTechnique
     pass Decal
     {
         SetRasterizerState(RS_Default);
-        SetDepthStencilState(DSS_None, 0);
+        SetDepthStencilState(DSS_Default, 0);
         SetBlendState(BS_AlphaBlend, float4(0, 0, 0, 0), 0xffffffff);
 
         VertexShader = compile vs_5_0 VS_DECAL();
@@ -124,7 +130,7 @@ technique11 DefaultTechnique
     pass DebugCube // 디버깅용 큐브
     {
         SetRasterizerState(RS_Wireframe); // 와이어프레임으로 보이게
-        SetDepthStencilState(DSS_None, 0);
+        SetDepthStencilState(DSS_Default, 0);
         SetBlendState(BS_Default, float4(0, 0, 0, 0), 0xffffffff);
 
         VertexShader = compile vs_5_0 VS_DEBUG();
