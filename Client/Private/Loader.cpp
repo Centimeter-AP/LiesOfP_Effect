@@ -105,7 +105,7 @@ CLoader::CLoader(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, atomic<fl
 
 _uint APIENTRY LoadingMain(void* pArg)
 {
-	/* �ڿ��ε��Ѵ�. */
+	/* 자원로딩한다. */
 	CLoader*		pLoader = static_cast<CLoader*>(pArg);
 
 	if (FAILED(pLoader->Loading()))
@@ -184,7 +184,7 @@ HRESULT CLoader::Loading()
 
 HRESULT CLoader::Loading_For_Logo()
 {	
-	lstrcpy(m_szLoadingText, TEXT("�ؽ�����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("텍스쳐을(를) 로딩중입니다."));
 
 	/* For.Prototype_Component_Texture_TeamPicture*/
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::LOGO), TEXT("Prototype_Component_Texture_TeamPicture"),
@@ -192,18 +192,18 @@ HRESULT CLoader::Loading_For_Logo()
 		return E_FAIL;
 
 
-	lstrcpy(m_szLoadingText, TEXT("����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("모델을(를) 로딩중입니다."));
 
-	lstrcpy(m_szLoadingText, TEXT("���̴���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("셰이더을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("������(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("사운드을(를) 로딩중입니다."));
 	
 
-	lstrcpy(m_szLoadingText, TEXT("������ü��(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("원형객체을(를) 로딩중입니다."));
 
 	
-	lstrcpy(m_szLoadingText, TEXT("�ε��� �Ϸ�Ǿ����ϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
 	m_isFinished = true;
 
@@ -213,11 +213,11 @@ HRESULT CLoader::Loading_For_Logo()
 HRESULT CLoader::Loading_For_Static()
 {
 	m_bLoadStatic = true;
-	lstrcpy(m_szLoadingText, TEXT("�ؽ�����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("텍스쳐을(를) 로딩중입니다."));
 
 	Loading_For_UI_Texture();
 
-	lstrcpy(m_szLoadingText, TEXT("����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("모델을(를) 로딩중입니다."));
 
 	_matrix PreTransformMatrix = XMMatrixIdentity();
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_Component_Model_SkyBox"),
@@ -240,17 +240,17 @@ HRESULT CLoader::Loading_For_Static()
 		CPBRMesh::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
 
-	lstrcpy(m_szLoadingText, TEXT("���̴���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("셰이더을(를) 로딩중입니다."));
 	
 
-	lstrcpy(m_szLoadingText, TEXT("����Ʈ��(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("이펙트을(를) 로딩중입니다."));
 	CEffect_Manager::Get_Instance()->Initialize(m_pDevice, m_pContext, TEXT("../Bin/Save/Effect/EffectContainer"));
 
 
-	lstrcpy(m_szLoadingText, TEXT("������(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("사운드을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("������ü��(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("원형객체을(를) 로딩중입니다."));
 
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_GameObject_ToolMesh"),
 		CDH_ToolMesh::Create(m_pDevice, m_pContext))))
@@ -346,27 +346,27 @@ HRESULT CLoader::Loading_For_Static()
 		return E_FAIL;
 
 
-	lstrcpy(m_szLoadingText, TEXT("�ε��� �Ϸ�Ǿ����ϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
 	return S_OK;
 }
 
 HRESULT CLoader::Loading_For_KRAT_CENTERAL_STATION()
 {
-	lstrcpy(m_szLoadingText, TEXT("�ؽ�����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("텍스쳐을(를) 로딩중입니다."));
 
-	//�����̼� ������ �ʿ��� �ؽ��ĸ� �ε��Ѵ�.
-	if (FAILED(Loading_Decal_Textures(ENUM_CLASS(LEVEL::KRAT_CENTERAL_STATION)))) // true �� �׽�Ʈ ��Į �غ�
+	//스테이션 레벨에 필요한 텍스쳐를 로드한다.
+	if (FAILED(Loading_Decal_Textures(ENUM_CLASS(LEVEL::KRAT_CENTERAL_STATION)))) // true 면 테스트 데칼 준비
 		return E_FAIL;
 
 	m_fRatio = 0.1f;
 
-	lstrcpy(m_szLoadingText, TEXT("���̴���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("셰이더을(를) 로딩중입니다."));
 	m_fRatio = 0.2f;
 
-	lstrcpy(m_szLoadingText, TEXT("����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("모델을(를) 로딩중입니다."));
 
-	/* [ ���� �÷��̾� �ε� ] */
+	/* [ 메인 플레이어 로딩 ] */
 	_matrix		PreTransformMatrix = XMMatrixIdentity();
 	PreTransformMatrix = XMMatrixScaling(0.01f, 0.01f, 0.01f) * XMMatrixRotationY(XMConvertToRadians(-90.f));
 
@@ -418,28 +418,28 @@ HRESULT CLoader::Loading_For_KRAT_CENTERAL_STATION()
 
 	m_fRatio = 0.4f;
 
-	//���� �����ϱ����� �� ������Ÿ���� �غ��Ѵ�.
+	//맵을 생성하기위한 모델 프로토타입을 준비한다.
+	if (FAILED(Loading_Models(ENUM_CLASS(LEVEL::KRAT_CENTERAL_STATION), true))) //true면 테스트 맵 준비[테스트 맵을 키고 싶으면 true 하시오]
+		return E_FAIL;
 
-	if (FAILED(Loading_Models(ENUM_CLASS(LEVEL::KRAT_CENTERAL_STATION), true))) //true�� �׽�Ʈ �� �غ�[�׽�Ʈ ���� Ű�� ������ true �Ͻÿ�]
-
-	lstrcpy(m_szLoadingText, TEXT("�׺���̼���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("네비게이션을(를) 로딩중입니다."));
 
 	if (FAILED(Loading_Navigation(ENUM_CLASS(LEVEL::KRAT_CENTERAL_STATION))))
 		return E_FAIL;
 
 	m_fRatio = 0.6f;
-	lstrcpy(m_szLoadingText, TEXT("������(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("사운드을(를) 로딩중입니다."));
 
 	m_fRatio = 0.7f;
-	lstrcpy(m_szLoadingText, TEXT("������ü��(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("원형객체을(를) 로딩중입니다."));
 
 #pragma region YW
-	//����ƽ ��Į
+	//스태틱 데칼	
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::KRAT_CENTERAL_STATION), TEXT("Prototype_GameObject_Static_Decal"),
 		CStatic_Decal::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
 
-	//�׺���̼� ������Ʈ �۵������ִ� �༮
+	//네비게이션 컴포넌트 작동시켜주는 녀석
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::KRAT_CENTERAL_STATION), TEXT("Prototype_GameObject_Nav"),
 		CNav::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
@@ -454,7 +454,7 @@ HRESULT CLoader::Loading_For_KRAT_CENTERAL_STATION()
 #pragma endregion
 
 
-	/* [ ���� �÷��̾� �ε� ] */
+	/* [ 메인 플레이어 로딩 ] */
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_GameObject_Player"),
 		CPlayer::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
@@ -470,7 +470,7 @@ HRESULT CLoader::Loading_For_KRAT_CENTERAL_STATION()
 		CTestAnimObject::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
 
-	// ���� ����
+	// 
 
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::KRAT_CENTERAL_STATION), TEXT("Prototype_GameObject_Monster_Test"),
 		CMonster_Test::Create(m_pDevice, m_pContext))))
@@ -495,9 +495,9 @@ HRESULT CLoader::Loading_For_KRAT_CENTERAL_STATION()
 	
 
 	m_fRatio = 1.f;
-	Sleep(250); // �����ָ� ����ȭ ���ϰ� ������ �������� ���� ��� ������ �˷��ּ�
+	Sleep(250); // 안해주면 동기화 안하고 끝나서 안차던데 좋은 방법 있으면 알려주셈
 
-	lstrcpy(m_szLoadingText, TEXT("�ε��� �Ϸ�Ǿ����ϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
 	m_isFinished = true;
 
@@ -506,15 +506,15 @@ HRESULT CLoader::Loading_For_KRAT_CENTERAL_STATION()
 
 HRESULT CLoader::Loading_For_KRAT_HOTEL()
 {
-	lstrcpy(m_szLoadingText, TEXT("�ؽ�����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("텍스쳐을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("���̴���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("셰이더을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("모델을(를) 로딩중입니다."));
 
-	//���̽� ���� ���а� �ε��ϰ� ���� �� ���� �ε���ѳ�����
+	//제이슨 파일 안읽고 로드하고 싶은 모델 직접 로드시켜놔야함
 	_matrix		PreTransformMatrix = XMMatrixIdentity();
 	PreTransformMatrix = XMMatrixScaling(0.01f, 0.01f, 0.01f);
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::KRAT_HOTEL), TEXT("Prototype_Component_Model_SM_BuildingA_Lift_01"),
@@ -531,18 +531,18 @@ HRESULT CLoader::Loading_For_KRAT_HOTEL()
 		CModel::Create(m_pDevice, m_pContext, MODEL::ANIM, "../Bin/Resources/Models/Bin_Anim/Player/Player.bin", PreTransformMatrix))))
 		return E_FAIL;
 
-	//���� �����ϱ����� �� ������Ÿ���� �غ��Ѵ�.
+	//맵을 생성하기위한 모델 프로토타입을 준비한다.
 	/*if (FAILED(Loading_Models(ENUM_CLASS(LEVEL::KRAT_HOTEL))))
 		return E_FAIL;*/
 
-	lstrcpy(m_szLoadingText, TEXT("�׺���̼���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("네비게이션을(를) 로딩중입니다."));
 
 
 
-	lstrcpy(m_szLoadingText, TEXT("������(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("사운드을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("������ü��(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("원형객체을(를) 로딩중입니다."));
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::KRAT_HOTEL), TEXT("Prototype_GameObject_Player"),
 		CPlayer::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
@@ -555,7 +555,7 @@ HRESULT CLoader::Loading_For_KRAT_HOTEL()
 		CStaticMesh_Instance::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
 
-	lstrcpy(m_szLoadingText, TEXT("�ε��� �Ϸ�Ǿ����ϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
 	m_isFinished = true;
 
@@ -566,13 +566,13 @@ HRESULT CLoader::Loading_For_KRAT_HOTEL()
 
 HRESULT CLoader::Loading_For_DH()
 {
-	lstrcpy(m_szLoadingText, TEXT("�ؽ�����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("텍스쳐을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("���̴���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("셰이더을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("모델을(를) 로딩중입니다."));
 	if (FAILED(Loading_Models(ENUM_CLASS(LEVEL::DH), "STATION")))
 		return E_FAIL;
 
@@ -602,20 +602,20 @@ HRESULT CLoader::Loading_For_DH()
 		CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM, "../Bin/Resources/Models/Bin_NonAnim/SM_Station_Floor_01.bin", PreTransformMatrix))))
 		return E_FAIL;
 
-	//���� �����ϱ����� �� ������Ÿ���� �غ��Ѵ�.
+	//맵을 생성하기위한 모델 프로토타입을 준비한다.
 	if (FAILED(Loading_Models(ENUM_CLASS(LEVEL::DH), "STATION")))
 		return E_FAIL;
 
-	lstrcpy(m_szLoadingText, TEXT("�׺���̼���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("네비게이션을(를) 로딩중입니다."));
 
 
 
-	lstrcpy(m_szLoadingText, TEXT("������(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("사운드을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("������ü��(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("원형객체을(를) 로딩중입니다."));
 
-#pragma region �� ������Ʈ
+#pragma region 맵 오브젝트
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::DH), TEXT("Prototype_GameObject_StaticMesh"),
 		CStaticMesh::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
@@ -627,7 +627,7 @@ HRESULT CLoader::Loading_For_DH()
 #pragma endregion
 
 
-	lstrcpy(m_szLoadingText, TEXT("�ε��� �Ϸ�Ǿ����ϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
 	m_isFinished = true;
 	return S_OK;
@@ -635,13 +635,13 @@ HRESULT CLoader::Loading_For_DH()
 
 HRESULT CLoader::Loading_For_JW()
 {
-	lstrcpy(m_szLoadingText, TEXT("�ؽ�����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("텍스쳐을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("���̴���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("셰이더을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("모델을(를) 로딩중입니다."));
 	_matrix		PreTransformMatrix = XMMatrixIdentity();
 	PreTransformMatrix = XMMatrixScaling(0.01f, 0.01f, 0.01f) * XMMatrixRotationY(XMConvertToRadians(-90.f));
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::KRAT_CENTERAL_STATION), TEXT("Prototype_Component_Model_FireEater"),
@@ -652,16 +652,16 @@ HRESULT CLoader::Loading_For_JW()
 		CModel::Create(m_pDevice, m_pContext, MODEL::ANIM, "../Bin/Resources/Models/Bin_Anim/Buttler_Train/Buttler_Train.bin", PreTransformMatrix))))
 		return E_FAIL;
 
-	lstrcpy(m_szLoadingText, TEXT("�׺���̼���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("네비게이션을(를) 로딩중입니다."));
 
 
 
-	lstrcpy(m_szLoadingText, TEXT("������(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("사운드을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("������ü��(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("원형객체을(를) 로딩중입니다."));
 
-	lstrcpy(m_szLoadingText, TEXT("�ε��� �Ϸ�Ǿ����ϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
 	m_isFinished = true;
 	return S_OK;
@@ -669,7 +669,7 @@ HRESULT CLoader::Loading_For_JW()
 
 HRESULT CLoader::Loading_For_GL()
 {
-	lstrcpy(m_szLoadingText, TEXT("�ؽ�����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("텍스쳐을(를) 로딩중입니다."));
 
 	/* For.Prototype_Component_Texture_Button_Hover*/
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_Component_Texture_Button_Hover"),
@@ -764,7 +764,7 @@ HRESULT CLoader::Loading_For_GL()
 	m_fRatio = 0.1f;
 
 
-	lstrcpy(m_szLoadingText, TEXT("���̴���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("셰이더을(를) 로딩중입니다."));
 
 	m_fRatio = 0.3f;
 	
@@ -772,19 +772,19 @@ HRESULT CLoader::Loading_For_GL()
 	
 
 
-	lstrcpy(m_szLoadingText, TEXT("����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("모델을(를) 로딩중입니다."));
 
 	m_fRatio = 0.5f;
 	
-	lstrcpy(m_szLoadingText, TEXT("�׺���̼���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("네비게이션을(를) 로딩중입니다."));
 
 	m_fRatio = 0.6f;
 	
-	lstrcpy(m_szLoadingText, TEXT("������(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("사운드을(를) 로딩중입니다."));
 
 	m_fRatio = 0.7f;
 
-	lstrcpy(m_szLoadingText, TEXT("������ü��(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("원형객체을(를) 로딩중입니다."));
 	
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_GameObject_UI_Button"),
 		CUI_Button::Create(m_pDevice, m_pContext))))
@@ -802,7 +802,7 @@ HRESULT CLoader::Loading_For_GL()
 	m_fRatio = 0.9f;
 	
 
-	lstrcpy(m_szLoadingText, TEXT("�ε��� �Ϸ�Ǿ����ϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
 	m_fRatio = 1.f;
 
@@ -814,15 +814,15 @@ HRESULT CLoader::Loading_For_GL()
 
 HRESULT CLoader::Loading_For_YW()
 {
-	lstrcpy(m_szLoadingText, TEXT("������Ʈ��(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("컴포넌트을(를) 로딩중입니다."));
 	/* For.Prototype_Component_Transform */
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::YW), TEXT("Prototype_Component_Transform"),
 		CTransform::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
 
-	lstrcpy(m_szLoadingText, TEXT("�ؽ�����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("텍스쳐을(를) 로딩중입니다."));
 
-#pragma region ��Į ����Ʈ �ؽ���
+#pragma region 데칼 디폴트 텍스쳐
 
 	/* For.Prototype_Component_Texture_DefaultDecalTexture*/
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::YW), TEXT("Prototype_Component_Texture_DefaultDecal"),
@@ -831,10 +831,10 @@ HRESULT CLoader::Loading_For_YW()
 
 #pragma endregion
 
-	lstrcpy(m_szLoadingText, TEXT("���̴���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("셰이더을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("모델을(를) 로딩중입니다."));
 	_matrix		PreTransformMatrix = XMMatrixIdentity();
 	PreTransformMatrix = XMMatrixScaling(0.004f, 0.004f, 0.004f);
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::YW), TEXT("Prototype_Component_Model_Train"),
@@ -847,7 +847,7 @@ HRESULT CLoader::Loading_For_YW()
 	//if (FAILED(Loading_Models_MapTool(ENUM_CLASS(LEVEL::YW), "STATION")))
 	//	return E_FAIL;
 
-	lstrcpy(m_szLoadingText, TEXT("�׺���̼���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("네비게이션을(를) 로딩중입니다."));
 
 	if (FAILED(Loading_Navigation(ENUM_CLASS(LEVEL::YW), "STATION")))
 		return E_FAIL;
@@ -858,10 +858,10 @@ HRESULT CLoader::Loading_For_YW()
 	if (FAILED(Loading_Navigation(ENUM_CLASS(LEVEL::YW), "TEST")))
 		return E_FAIL;
 
-	lstrcpy(m_szLoadingText, TEXT("������(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("사운드을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("������ü��(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("원형객체을(를) 로딩중입니다."));
 
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::YW), TEXT("Prototype_GameObject_DecalToolObject"),
 		CDecalToolObject::Create(m_pDevice, m_pContext))))
@@ -875,7 +875,7 @@ HRESULT CLoader::Loading_For_YW()
 		CPreviewObject::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
 
-	lstrcpy(m_szLoadingText, TEXT("�ε��� �Ϸ�Ǿ����ϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
 	m_isFinished = true;
 	return S_OK;
@@ -883,11 +883,11 @@ HRESULT CLoader::Loading_For_YW()
 
 HRESULT CLoader::Load_Model(const wstring& strPrototypeTag, const _char* pModelFilePath, _bool bInstance, _uint iLevelIndex)
 {
-	//�̹� ������Ÿ���������ϴ� ��Ȯ��
+	//이미 프로토타입이존재하는 지확인
 
 	if (m_pGameInstance->Find_Prototype(iLevelIndex, strPrototypeTag) != nullptr)
 	{
-		//MSG_BOX("�̹� ������Ÿ���� ������");
+		//MSG_BOX("이미 프로토타입이 존재함");
 		return S_OK;
 	}
 
@@ -936,8 +936,8 @@ HRESULT CLoader::Loading_Models(_uint iLevelIndex, _bool bTest)
 	ifstream inFile(ResourcePath);
 	if (!inFile.is_open())
 	{
-		wstring ErrorMessage = L"Resource_" + StringToWString(Map) + L".json ������ �� �� �����ϴ�: ";
-		MessageBox(nullptr, ErrorMessage.c_str(), L"����", MB_OK);
+		wstring ErrorMessage = L"Resource_" + StringToWString(Map) + L".json 파일을 열 수 없습니다: ";
+		MessageBox(nullptr, ErrorMessage.c_str(), L"에러", MB_OK);
 
 		return S_OK;
 	}
@@ -951,17 +951,17 @@ HRESULT CLoader::Loading_Models(_uint iLevelIndex, _bool bTest)
 	catch (const exception& e)
 	{
 		inFile.close();
-		MessageBoxA(nullptr, e.what(), "JSON �Ľ� ����", MB_OK);
+		MessageBoxA(nullptr, e.what(), "JSON 파싱 실패", MB_OK);
 		return E_FAIL;
 	}
 
-	// JSON ������ Ȯ��
+	// JSON 데이터 확인
 	for (const auto& element : ResourceJson)
 	{
 		string ModelName = element.value("ModelName", "");
 		string Path = element.value("Path", "");
 
-		//������ �����ؼ� �ν��Ͻ��� �� ������Ÿ���� ������ �����ؾ��ҵ�(�浹���η� �Ǵ�����)
+		//갯수도 저장해서 인스턴스용 모델 프로토타입을 만들지 결정해야할듯(충돌여부로 판단하자)
 		_uint iObjectCount = element["ObjectCount"];
 
 		_bool bCollision = element["Collision"];
@@ -970,14 +970,14 @@ HRESULT CLoader::Loading_Models(_uint iLevelIndex, _bool bTest)
 		_bool bInstance = false;
 		if (bCollision == false /*iObjectCount > INSTANCE_THRESHOLD*/)
 		{
-			//�ν��Ͻ̿� �� ������ Ÿ�� ����
+			//인스턴싱용 모델 프로토 타입 생성
 			PrototypeTag = L"Prototype_Component_Model_Instance_" + StringToWString(ModelName);
 			bInstance = true;
 
 		}
 		else
 		{
-			//�� ������ Ÿ�� ����
+			//모델 프로토 타입 생성
 			PrototypeTag = L"Prototype_Component_Model_" + StringToWString(ModelName);
 			bInstance = false;
 		}
@@ -1015,12 +1015,12 @@ HRESULT CLoader::Loading_Navigation(_uint iLevelIndex, _bool bTest)
 
 	wstring wsResourcePath = L"../Bin/Save/NavTool/Nav_" + StringToWString(Map) + L".json";
 
-	// ���� ����
+	// 파일 열기
 	ifstream inFile(wsResourcePath);
 	if (!inFile.is_open())
 	{
-		wstring ErrorMessage = L"Nav_" + StringToWString(Map) + L".json ������ �� �� �����ϴ�.";
-		MessageBox(nullptr, ErrorMessage.c_str(), L"����", MB_OK);
+		wstring ErrorMessage = L"Nav_" + StringToWString(Map) + L".json 파일을 열 수 없습니다.";
+		MessageBox(nullptr, ErrorMessage.c_str(), L"에러", MB_OK);
 		return S_OK;
 	}
 
@@ -1061,8 +1061,8 @@ HRESULT CLoader::Loading_Decal_Textures(_uint iLevelIndex, _bool bTest)
 	ifstream inFile(ResourcePath);
 	if (!inFile.is_open())
 	{
-		wstring ErrorMessage = L"Resource_" + StringToWString(Map) + L".json ������ �� �� �����ϴ�: ";
-		MessageBox(nullptr, ErrorMessage.c_str(), L"����", MB_OK);
+		wstring ErrorMessage = L"Resource_" + StringToWString(Map) + L".json 파일을 열 수 없습니다: ";
+		MessageBox(nullptr, ErrorMessage.c_str(), L"에러", MB_OK);
 
 		return S_OK;
 	}
@@ -1076,14 +1076,14 @@ HRESULT CLoader::Loading_Decal_Textures(_uint iLevelIndex, _bool bTest)
 	catch (const exception& e)
 	{
 		inFile.close();
-		MessageBoxA(nullptr, e.what(), "JSON �Ľ� ����", MB_OK);
+		MessageBoxA(nullptr, e.what(), "JSON 파싱 실패", MB_OK);
 		return E_FAIL;
 	}
 
-	//�ؽ��� ������Ÿ�� ����
+	//텍스쳐 프로토타입 생성
 	for (auto& [PrototypeTag, Path] : ReadyTextureJson.items())
 	{
-		//�̹� ������ �ѱ��
+		//이미 있으면 넘기고
 		if (m_pGameInstance->Find_Prototype(iLevelIndex, StringToWString(PrototypeTag)) != nullptr)
 			continue;
 
@@ -1288,26 +1288,26 @@ HRESULT CLoader::Loading_For_UI_Texture()
 
 HRESULT CLoader::Loading_For_CY()
 {
-	lstrcpy(m_szLoadingText, TEXT("�ؽ�����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("텍스쳐을(를) 로딩중입니다."));
 
 
-	//���ص��ɰŰ�����
-	///* For.Prototype_Component_Texture_T_SubUV_Explosion_01_8x8_SC_HJS */ // sprite�� 
+	//안해도될거같은데
+	///* For.Prototype_Component_Texture_T_SubUV_Explosion_01_8x8_SC_HJS */ // sprite용 
 	//if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::CY), TEXT("Prototype_Component_Texture_T_SubUV_Explosion_01_8x8_SC_HJS"),
 	//	CTexture::Create(m_pDevice, m_pContext, TEXT("../Bin/Resources/Textures/Effect/SubUV/T_SubUV_Explosion_01_8x8_SC_HJS.dds"), 1))))
 	//	return E_FAIL;
 
-	///* For.Prototype_Component_Texture_T_Mask_27_C_GDH */ // trail�� ����ũ �̹���
+	///* For.Prototype_Component_Texture_T_Mask_27_C_GDH */ // trail용 마스크 이미지
 	//if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::CY), TEXT("Prototype_Component_Texture_T_Mask_27_C_GDH"),
 	//	CTexture::Create(m_pDevice, m_pContext, TEXT("../Bin/Resources/Textures/Effect/SubUV/T_Mask_27_C_GDH.dds"), 1))))
 	//	return E_FAIL;
 	//
-	///* For.Prototype_Component_Texture_T_Trail_01_C_GDH */ // trail�� ����ũ �̹��� 2..
+	///* For.Prototype_Component_Texture_T_Trail_01_C_GDH */ // trail용 마스크 이미지 2..
 	//if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::CY), TEXT("Prototype_Component_Texture_T_Trail_01_C_GDH"),
 	//	CTexture::Create(m_pDevice, m_pContext, TEXT("../Bin/Resources/Textures/Effect/SubUV/T_Trail_01_C_GDH.dds"), 1))))
 	//	return E_FAIL;
 	//
-	///* For.Prototype_Component_Texture_T_Slash_01_C_RSW */ // �Ƹ� trail�� ����� �̹��� 
+	///* For.Prototype_Component_Texture_T_Slash_01_C_RSW */ // 아마 trail용 디스토션 이미지 
 	//if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::CY), TEXT("Prototype_Component_Texture_T_Slash_01_C_RSW"),
 	//	CTexture::Create(m_pDevice, m_pContext, TEXT("../Bin/Resources/Textures/Effect/SubUV/T_Slash_01_C_RSW.dds"), 1))))
 	//	return E_FAIL;
@@ -1320,10 +1320,10 @@ HRESULT CLoader::Loading_For_CY()
 	//	return E_FAIL;
 
 
-	lstrcpy(m_szLoadingText, TEXT("���̴���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("셰이더을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("모델을(를) 로딩중입니다."));
 	_matrix		PreTransformMatrix = XMMatrixScaling(0.01f, 0.01f, 0.01f);
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::CY), TEXT("Prototype_Component_Model_ToolMeshEffect"),
 		CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM, "../Bin/Resources/Models/EffectMesh/SM_Swirl_01_RSW.bin", PreTransformMatrix))))
@@ -1369,14 +1369,14 @@ HRESULT CLoader::Loading_For_CY()
 		return E_FAIL;
 
 
-	lstrcpy(m_szLoadingText, TEXT("�׺���̼���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("네비게이션을(를) 로딩중입니다."));
 
 
 
-	lstrcpy(m_szLoadingText, TEXT("������(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("사운드을(를) 로딩중입니다."));
 
 
- 	lstrcpy(m_szLoadingText, TEXT("������ü��(��) �ε����Դϴ�."));
+ 	lstrcpy(m_szLoadingText, TEXT("원형객체을(를) 로딩중입니다."));
 	/* For.Prototype_GameObject_ToolSprite */
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::CY), TEXT("Prototype_GameObject_ToolSprite"),
 		CToolSprite::Create(m_pDevice, m_pContext))))
@@ -1400,7 +1400,7 @@ HRESULT CLoader::Loading_For_CY()
 	//	return E_FAIL;
 
 
-	/* [ ���� �÷��̾� �ε� ] */
+	/* [ 메인 플레이어 로딩 ] */
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_GameObject_Player"),
 		CPlayer::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
@@ -1408,7 +1408,7 @@ HRESULT CLoader::Loading_For_CY()
 		CBayonet::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
 
-	lstrcpy(m_szLoadingText, TEXT("�ε��� �Ϸ�Ǿ����ϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
 	m_isFinished = true;
 	return S_OK;
@@ -1416,13 +1416,13 @@ HRESULT CLoader::Loading_For_CY()
 
 HRESULT CLoader::Loading_For_YG()
 {
-	lstrcpy(m_szLoadingText, TEXT("�ؽ�����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("텍스쳐을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("���̴���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("셰이더을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("����(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("모델을(를) 로딩중입니다."));
 	_matrix		PreTransformMatrix = XMMatrixIdentity();
 	PreTransformMatrix = XMMatrixRotationY(XMConvertToRadians(180.f));
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::YG), TEXT("Prototype_Component_Model_Finoa"),CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM,"../Bin/Resources/Models/TestPhysX/FionaNonAnimBin/Fiona.bin", PreTransformMatrix))))
@@ -1470,19 +1470,19 @@ HRESULT CLoader::Loading_For_YG()
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::YG), TEXT("Prototype_Component_Model_Barrel"), CModel::Create(m_pDevice, m_pContext, MODEL::NONANIM, "../Bin/Resources/Models/TestPhysX/Barrel/lootbarrel.bin"))))
 		return E_FAIL;
 
-	//���� �����ϱ����� �� ������Ÿ���� �غ��Ѵ�.
+	//맵을 생성하기위한 모델 프로토타입을 준비한다.
 	if (FAILED(Loading_Models(ENUM_CLASS(LEVEL::YG), "STATION")))
 		return E_FAIL;
 
 
-	lstrcpy(m_szLoadingText, TEXT("�׺���̼���(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("네비게이션을(를) 로딩중입니다."));
 
 
 
-	lstrcpy(m_szLoadingText, TEXT("������(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("사운드을(를) 로딩중입니다."));
 
 
-	lstrcpy(m_szLoadingText, TEXT("������ü��(��) �ε����Դϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("원형객체을(를) 로딩중입니다."));
 
 	/* For.Prototype_GameObject_YGObject */
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::YG), TEXT("Prototype_GameObject_YGObject"),
@@ -1539,7 +1539,7 @@ HRESULT CLoader::Loading_For_YG()
 		CYGController::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
 
-	/* [ ���� �÷��̾� �ε� ] */
+	/* [ 메인 플레이어 로딩 ] */
 	if (FAILED(m_pGameInstance->Add_Prototype(ENUM_CLASS(LEVEL::STATIC), TEXT("Prototype_GameObject_Player"),
 		CPlayer::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
@@ -1558,7 +1558,7 @@ HRESULT CLoader::Loading_For_YG()
 		CStaticMesh_Instance::Create(m_pDevice, m_pContext))))
 		return E_FAIL;
 
-	lstrcpy(m_szLoadingText, TEXT("�ε��� �Ϸ�Ǿ����ϴ�."));
+	lstrcpy(m_szLoadingText, TEXT("로딩이 완료되었습니다."));
 
 	m_isFinished = true;
 	return S_OK;
