@@ -35,6 +35,10 @@ public:
 #ifdef USE_IMGUI
 	void Set_MaxNodeCount(_uint iCnt) { m_iMaxNodeCount = iCnt; }
 	void Set_LifeDuration(_float fLifeDuration) { m_fLifeDuration = fLifeDuration; }
+	_uint* Get_MaxNodeCount_Ptr() { return &m_iMaxNodeCount; }
+	_float* Get_LifeDuration_Ptr() { return &m_fLifeDuration; }
+	_int* Get_Subdivisions_Ptr() { return &m_Subdivisions; }
+	_float* Get_NodeInterval_Ptr() { return &m_fNodeInterval; }
 #endif
 
 private:
