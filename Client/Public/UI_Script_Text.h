@@ -11,11 +11,7 @@ NS_BEGIN(Client)
 class CUI_Script_Text : public CUI_Container
 {
 public:
-	typedef struct tagUIContainerDesc : public CUIObject::UIOBJECT_DESC
-	{
-
-		
-	}UI_CONTAINER_DESC;
+	
 protected:
 	CUI_Script_Text(ID3D11Device* pDevice, ID3D11DeviceContext* pContext);
 	CUI_Script_Text(const CUI_Script_Text& Prototype);
