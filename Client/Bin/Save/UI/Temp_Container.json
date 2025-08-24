@@ -9,82 +9,25 @@
         "FilePath": "",
         "Parts": [
             {
-                "Caption": "다음",
+                "Caption": "청소부들의 길 : 강인\n계속하시겠습니까?",
                 "Color": {
-                    "A": 0.800000011920929,
-                    "B": 0.800000011920929,
-                    "G": 0.800000011920929,
-                    "R": 0.800000011920929
+                    "A": 0.6499999761581421,
+                    "B": 0.6499999761581421,
+                    "G": 0.6499999761581421,
+                    "R": 0.6499999761581421
                 },
-                "FontSize": 0.6499999761581421,
-                "Padding": {
-                    "X": 0.0,
-                    "Y": 10.0
-                },
-                "ProtoTag": "Prototype_GameObject_UI_Button",
+                "FontTag": "Font_Medium",
+                "IsCenter": 1,
+                "ProtoTag": "Prototype_GameObject_Dynamic_Text_UI",
                 "RotationZ": 0.0,
-                "SizeX": 120.00000762939453,
-                "SizeY": 36.0,
+                "SizeX": 560.0,
+                "SizeY": 315.0,
                 "Texturetag": "",
                 "fAlpha": 1.0,
                 "fDuration": 0.01600000075995922,
                 "fOffset": 0.0,
-                "fX": 1284.7999267578125,
-                "fY": 832.5,
-                "iPassIndex": 0,
-                "iTextureIndex": 0,
-                "iTextureLevel": 0
-            },
-            {
-                "Caption": "자동 재생",
-                "Color": {
-                    "A": 0.800000011920929,
-                    "B": 0.800000011920929,
-                    "G": 0.800000011920929,
-                    "R": 0.800000011920929
-                },
-                "FontSize": 0.6499999761581421,
-                "Padding": {
-                    "X": 0.0,
-                    "Y": 10.0
-                },
-                "ProtoTag": "Prototype_GameObject_UI_Button",
-                "RotationZ": 0.0,
-                "SizeX": 187.1999969482422,
-                "SizeY": 36.0,
-                "Texturetag": "",
-                "fAlpha": 1.0,
-                "fDuration": 0.01600000075995922,
-                "fOffset": 0.0,
-                "fX": 1416.0,
-                "fY": 832.5,
-                "iPassIndex": 0,
-                "iTextureIndex": 0,
-                "iTextureLevel": 0
-            },
-            {
-                "Caption": "닫기",
-                "Color": {
-                    "A": 0.800000011920929,
-                    "B": 0.800000011920929,
-                    "G": 0.800000011920929,
-                    "R": 0.800000011920929
-                },
-                "FontSize": 0.6499999761581421,
-                "Padding": {
-                    "X": 0.0,
-                    "Y": 10.0
-                },
-                "ProtoTag": "Prototype_GameObject_UI_Button",
-                "RotationZ": 0.0,
-                "SizeX": 99.19999694824219,
-                "SizeY": 36.0,
-                "Texturetag": "",
-                "fAlpha": 1.0,
-                "fDuration": 0.01600000075995922,
-                "fOffset": 0.0,
-                "fX": 1512.0,
-                "fY": 832.5,
+                "fX": 800.0,
+                "fY": 398.6999816894531,
                 "iPassIndex": 0,
                 "iTextureIndex": 0,
                 "iTextureLevel": 0
