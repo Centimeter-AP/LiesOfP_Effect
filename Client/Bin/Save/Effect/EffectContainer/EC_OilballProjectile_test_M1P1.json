@@ -70,7 +70,7 @@
             "MaxLifeTime": 4.0,
             "MaxSpeed": 1000.0,
             "MinSpeed": 0.0,
-            "Name": "Fireball_FireParticle1",
+            "Name": "Oilball_FireParticle1",
             "NumInstance": 25,
             "NumKeyFrames": 1,
             "Orbit": false,
