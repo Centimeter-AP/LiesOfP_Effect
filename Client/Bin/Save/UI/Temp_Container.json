@@ -36,11 +36,11 @@
                 "fX": 1062.39990234375,
                 "fY": 472.4999694824219,
                 "iPassIndex": 1,
-                "iTextureIndex": 1,
+                "iTextureIndex": 4,
                 "iTextureLevel": 0
             },
             {
-                "Caption": "퍼펙트 가드",
+                "Caption": "잠금 장치",
                 "Color": {
                     "A": 1.0,
                     "B": 0.10000000149011612,
@@ -74,7 +74,7 @@
                 "iTextureLevel": 0
             },
             {
-                "Caption": "피격되기 직전에 가드에 성공하면 퍼펙트 가드가\n발생된다.\n\n퍼펙트 가드에 성공하면 피해를 받지 않고, 스태미나만\n소모된다.\n퍼펙트 가드로 적의 무기를 파괴시키거나, 그로기 가능\n상태로 만들 수 있다.",
+                "Caption": "크라트 곳곳에는 잠금 장치로 잠겨있는 문과 사다리가\n존재한다.\n\n잠금 장치로 잠겨 있던 문을 열거나, 사다리를 내려서\n지름길을 연결할 수 있다.",
                 "Color": {
                     "A": 1.0,
                     "B": 0.20000000298023224,
@@ -103,40 +103,6 @@
                 "fOffset": 0.0,
                 "fX": 387.20001220703125,
                 "fY": 383.3999938964844,
-                "iPassIndex": 0,
-                "iTextureIndex": 0,
-                "iTextureLevel": 0
-            },
-            {
-                "Caption": "2 / 2",
-                "Color": {
-                    "A": 1.0,
-                    "B": 0.20000000298023224,
-                    "G": 0.20000000298023224,
-                    "R": 0.20000000298023224
-                },
-                "Features": [
-                    {
-                        "EndAlpha": 1.0,
-                        "FeatureProtoTag": "Prototype_Component_UI_Feature_Fade",
-                        "StartAlpha": 0.0,
-                        "iEndFrame": 15,
-                        "iStartFrame": 0,
-                        "isLoop": false
-                    }
-                ],
-                "FontTag": "Font_Medium",
-                "IsCenter": 1,
-                "ProtoTag": "Prototype_GameObject_Dynamic_Text_UI",
-                "RotationZ": 0.0,
-                "SizeX": 480.0000305175781,
-                "SizeY": 270.0,
-                "Texturetag": "",
-                "fAlpha": 1.0,
-                "fDuration": 0.01600000075995922,
-                "fOffset": 0.0,
-                "fX": 800.0,
-                "fY": 626.3999633789063,
                 "iPassIndex": 0,
                 "iTextureIndex": 0,
                 "iTextureLevel": 0
