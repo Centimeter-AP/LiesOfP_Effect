@@ -2,32 +2,32 @@
     "Animation": true,
     "Billboard": false,
     "CenterColor": [
-        0.4188481569290161,
-        0.8083111047744751,
+        0.4031413793563843,
+        0.8031306266784668,
         1.0,
         1.0
     ],
     "Color": [
         0.0,
-        0.2931935787200928,
+        0.293194055557251,
         1.0,
-        1.0
+        0.6020942330360413
     ],
     "DistortionStrength": 10.0,
     "Duration": 20,
     "EffectType": 3,
-    "EmissiveIntensity": 1.25,
+    "EmissiveIntensity": 3.0,
     "EndTrack": 20,
     "FlipUV": false,
     "KeyFrames": [
         {
             "Color": [
                 0.0,
-                0.2931935787200928,
+                0.293194055557251,
                 1.0,
-                1.0
+                0.6020942330360413
             ],
-            "Intensity": 2.0,
+            "Intensity": 13.029999732971191,
             "Interpolation": 0,
             "Rotation": [
                 0.0,
