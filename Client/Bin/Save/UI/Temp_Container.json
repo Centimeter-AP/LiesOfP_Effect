@@ -9,67 +9,55 @@
         "FilePath": "",
         "Parts": [
             {
+                "Caption": "다음",
                 "Color": {
-                    "A": 1.0,
-                    "B": 1.0,
-                    "G": 1.0,
-                    "R": 1.0
+                    "A": 0.800000011920929,
+                    "B": 0.800000011920929,
+                    "G": 0.800000011920929,
+                    "R": 0.800000011920929
                 },
-                "ProtoTag": "Prototype_GameObject_Dynamic_UI",
+                "FontSize": 0.6499999761581421,
+                "Padding": {
+                    "X": 0.0,
+                    "Y": 10.0
+                },
+                "ProtoTag": "Prototype_GameObject_UI_Button",
                 "RotationZ": 0.0,
-                "SizeX": 0.02500000037252903,
-                "SizeY": 0.04500000178813934,
-                "Texturetag": "Prototype_Component_Texture_DeBuff",
+                "SizeX": 0.07500000298023224,
+                "SizeY": 0.03999999910593033,
+                "Texturetag": "",
                 "fAlpha": 1.0,
                 "fDuration": 0.01600000075995922,
                 "fOffset": 0.0,
-                "fX": 0.42800000309944153,
-                "fY": 0.7160000205039978,
-                "iPassIndex": 1,
-                "iTextureIndex": 0,
-                "iTextureLevel": 0
-            },
-            {
-                "Color": {
-                    "A": 1.0,
-                    "B": 0.10000000149011612,
-                    "G": 0.20000000298023224,
-                    "R": 0.5
-                },
-                "ProtoTag": "Prototype_GameObject_UI_DeBuff_Bar",
-                "RotationZ": 0.0,
-                "SizeX": 0.125,
-                "SizeY": 0.019999999552965164,
-                "Texturetag": "Prototype_Component_Texture_Bar_Border",
-                "fAlpha": 1.0,
-                "fDuration": 0.01600000075995922,
-                "fOffset": 0.0,
-                "fX": 0.5,
-                "fY": 0.7300000190734863,
+                "fX": 0.8980000019073486,
+                "fY": 0.925000011920929,
                 "iPassIndex": 0,
                 "iTextureIndex": 0,
                 "iTextureLevel": 0
             },
             {
-                "Caption": "과열",
+                "Caption": "닫기",
                 "Color": {
-                    "A": 1.0,
-                    "B": 1.0,
-                    "G": 1.0,
-                    "R": 1.0
+                    "A": 0.800000011920929,
+                    "B": 0.800000011920929,
+                    "G": 0.800000011920929,
+                    "R": 0.800000011920929
                 },
-                "FontTag": "Font_Medium",
-                "IsCenter": 0,
-                "ProtoTag": "Prototype_GameObject_Dynamic_Text_UI",
+                "FontSize": 0.6499999761581421,
+                "Padding": {
+                    "X": 0.0,
+                    "Y": 10.0
+                },
+                "ProtoTag": "Prototype_GameObject_UI_Button",
                 "RotationZ": 0.0,
-                "SizeX": 0.3499999940395355,
-                "SizeY": 0.3499999940395355,
+                "SizeX": 0.06199999898672104,
+                "SizeY": 0.03999999910593033,
                 "Texturetag": "",
                 "fAlpha": 1.0,
                 "fDuration": 0.01600000075995922,
                 "fOffset": 0.0,
-                "fX": 0.4449999928474426,
-                "fY": 0.6899999976158142,
+                "fX": 0.9574999809265137,
+                "fY": 0.925000011920929,
                 "iPassIndex": 0,
                 "iTextureIndex": 0,
                 "iTextureLevel": 0
