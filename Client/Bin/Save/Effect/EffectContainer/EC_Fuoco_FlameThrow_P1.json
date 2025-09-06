@@ -61,7 +61,7 @@
                     ]
                 }
             ],
-            "LifeTime": 300.4478759765625,
+            "LifeTime": 376.156982421875,
             "LifeTime_Particle": [
                 0.10000000149011612,
                 1.5
@@ -72,7 +72,7 @@
             "MaxSpeed": 1000.0,
             "MinSpeed": 0.0,
             "Name": "Fuoco_FlameThrow_Particle1",
-            "NumInstance": 80,
+            "NumInstance": 100,
             "NumKeyFrames": 1,
             "Orbit": false,
             "OrbitAxis": [
@@ -87,7 +87,7 @@
             "PType": 0,
             "Pivot": [
                 0.0,
-                -0.28999999165534973,
+                -0.20999999344348907,
                 0.0
             ],
             "Range": [
@@ -111,8 +111,8 @@
                 2.0
             ],
             "Speed": [
-                15.0,
-                20.0
+                17.0,
+                23.0
             ],
             "Spin": false,
             "StartTrack": 0,
