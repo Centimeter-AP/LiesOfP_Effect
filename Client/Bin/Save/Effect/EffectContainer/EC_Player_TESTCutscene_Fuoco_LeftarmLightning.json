@@ -25,10 +25,10 @@
                 1.0
             ],
             "DistortionStrength": 10.0,
-            "Duration": 23,
+            "Duration": 32,
             "EffectType": 1,
             "EmissiveIntensity": 3.5999999046325684,
-            "EndTrack": 23,
+            "EndTrack": 32,
             "FlipUV": false,
             "Gravity": 9.800000190734863,
             "IsGravity": false,
@@ -116,6 +116,7 @@
             ],
             "Spin": false,
             "StartTrack": 0,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_SubUV_Thunder_06_2x2_SC_HJS",
@@ -160,10 +161,10 @@
                 1.0
             ],
             "DistortionStrength": 10.0,
-            "Duration": 26,
+            "Duration": 36,
             "EffectType": 1,
             "EmissiveIntensity": 1.100000023841858,
-            "EndTrack": 63,
+            "EndTrack": 73,
             "FlipUV": false,
             "Gravity": 9.800000190734863,
             "IsGravity": false,
@@ -251,6 +252,7 @@
             ],
             "Spin": false,
             "StartTrack": 37,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_SubUV_Lightning_01_4x4_SC_LGS",
@@ -295,10 +297,10 @@
                 1.0
             ],
             "DistortionStrength": 10.0,
-            "Duration": 25,
+            "Duration": 34,
             "EffectType": 1,
             "EmissiveIntensity": 3.5999999046325684,
-            "EndTrack": 108,
+            "EndTrack": 117,
             "FlipUV": false,
             "Gravity": 9.800000190734863,
             "IsGravity": false,
@@ -386,6 +388,7 @@
             ],
             "Spin": false,
             "StartTrack": 83,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_SubUV_Thunder_06_2x2_SC_HJS",
@@ -521,6 +524,7 @@
             ],
             "Spin": false,
             "StartTrack": 132,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_SubUV_Thunder_06_2x2_SC_HJS",
@@ -565,10 +569,10 @@
                 1.0
             ],
             "DistortionStrength": 10.0,
-            "Duration": 41,
+            "Duration": 58,
             "EffectType": 1,
             "EmissiveIntensity": 1.100000023841858,
-            "EndTrack": 231,
+            "EndTrack": 236,
             "FlipUV": false,
             "Gravity": 9.800000190734863,
             "IsGravity": false,
@@ -655,7 +659,8 @@
                 0.0
             ],
             "Spin": false,
-            "StartTrack": 190,
+            "StartTrack": 178,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_SubUV_Lightning_01_4x4_SC_LGS",
@@ -791,6 +796,7 @@
             ],
             "Spin": false,
             "StartTrack": 235,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_SubUV_Lightning_01_4x4_SC_LGS",
@@ -926,6 +932,7 @@
             ],
             "Spin": false,
             "StartTrack": 153,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_Shere_02_C_LGS",
