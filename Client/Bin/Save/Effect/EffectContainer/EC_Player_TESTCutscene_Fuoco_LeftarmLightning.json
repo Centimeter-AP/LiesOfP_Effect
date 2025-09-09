@@ -25,10 +25,10 @@
                 1.0
             ],
             "DistortionStrength": 10.0,
-            "Duration": 23,
+            "Duration": 32,
             "EffectType": 1,
             "EmissiveIntensity": 3.5999999046325684,
-            "EndTrack": 23,
+            "EndTrack": 33,
             "FlipUV": false,
             "Gravity": 9.800000190734863,
             "IsGravity": false,
@@ -115,7 +115,8 @@
                 0.0
             ],
             "Spin": false,
-            "StartTrack": 0,
+            "StartTrack": 1,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_SubUV_Thunder_06_2x2_SC_HJS",
@@ -160,10 +161,10 @@
                 1.0
             ],
             "DistortionStrength": 10.0,
-            "Duration": 26,
+            "Duration": 36,
             "EffectType": 1,
             "EmissiveIntensity": 1.100000023841858,
-            "EndTrack": 63,
+            "EndTrack": 73,
             "FlipUV": false,
             "Gravity": 9.800000190734863,
             "IsGravity": false,
@@ -251,6 +252,7 @@
             ],
             "Spin": false,
             "StartTrack": 37,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_SubUV_Lightning_01_4x4_SC_LGS",
@@ -295,10 +297,10 @@
                 1.0
             ],
             "DistortionStrength": 10.0,
-            "Duration": 25,
+            "Duration": 34,
             "EffectType": 1,
             "EmissiveIntensity": 3.5999999046325684,
-            "EndTrack": 108,
+            "EndTrack": 117,
             "FlipUV": false,
             "Gravity": 9.800000190734863,
             "IsGravity": false,
@@ -386,6 +388,7 @@
             ],
             "Spin": false,
             "StartTrack": 83,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_SubUV_Thunder_06_2x2_SC_HJS",
@@ -521,6 +524,7 @@
             ],
             "Spin": false,
             "StartTrack": 132,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_SubUV_Thunder_06_2x2_SC_HJS",
@@ -565,10 +569,10 @@
                 1.0
             ],
             "DistortionStrength": 10.0,
-            "Duration": 41,
+            "Duration": 58,
             "EffectType": 1,
             "EmissiveIntensity": 1.100000023841858,
-            "EndTrack": 231,
+            "EndTrack": 236,
             "FlipUV": false,
             "Gravity": 9.800000190734863,
             "IsGravity": false,
@@ -655,7 +659,8 @@
                 0.0
             ],
             "Spin": false,
-            "StartTrack": 190,
+            "StartTrack": 178,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_SubUV_Lightning_01_4x4_SC_LGS",
@@ -791,6 +796,7 @@
             ],
             "Spin": false,
             "StartTrack": 235,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_SubUV_Lightning_01_4x4_SC_LGS",
@@ -926,6 +932,7 @@
             ],
             "Spin": false,
             "StartTrack": 153,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_Shere_02_C_LGS",
@@ -1046,8 +1053,83 @@
             "TileTickPerSec": 60.0,
             "TileX": 1,
             "TileY": 1
+        },
+        {
+            "Animation": true,
+            "Billboard": true,
+            "CenterColor": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "Color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            "DistortionStrength": 10.0,
+            "Duration": 10,
+            "EffectType": 0,
+            "EmissiveIntensity": 0.0,
+            "EndTrack": 20,
+            "FlipUV": false,
+            "KeyFrames": [
+                {
+                    "Color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "Intensity": 1.0,
+                    "Interpolation": 0,
+                    "Rotation": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "Scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "TrackPosition": 0.0,
+                    "Translation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                }
+            ],
+            "LifeTime": 0.0,
+            "Loop": true,
+            "Name": "Sprite",
+            "NumKeyFrames": 1,
+            "RenderGroup": 0,
+            "ShaderPass": 3,
+            "StartTrack": 0,
+            "TextureTags": [
+                "",
+                "",
+                "",
+                ""
+            ],
+            "TextureUsage": [
+                true,
+                false,
+                false,
+                false
+            ],
+            "Threshold": 0.0,
+            "TickPerSecond": 60.0,
+            "TileTickPerSec": 60.0,
+            "TileX": 8,
+            "TileY": 8
         }
     ],
     "Loop": false,
-    "MaxFrame": 400
+    "MaxFrame": 235
 }

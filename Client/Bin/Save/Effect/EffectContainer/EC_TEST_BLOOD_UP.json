@@ -50,7 +50,7 @@
                     ]
                 }
             ],
-            "LifeTime": 835.7633666992188,
+            "LifeTime": 966.6123046875,
             "Loop": false,
             "Name": "Sprite",
             "NumKeyFrames": 1,
@@ -100,12 +100,12 @@
                 1.0
             ],
             "DistortionStrength": 10.0,
-            "Duration": 75,
+            "Duration": 65,
             "EffectType": 1,
             "EmissiveIntensity": 0.0,
-            "EndTrack": 75,
+            "EndTrack": 65,
             "FlipUV": false,
-            "Gravity": 9.800000190734863,
+            "Gravity": 7.0,
             "IsGravity": true,
             "KeyFrames": [
                 {
@@ -136,7 +136,7 @@
                     ]
                 }
             ],
-            "LifeTime": 1290.3740234375,
+            "LifeTime": 1807.2186279296875,
             "LifeTime_Particle": [
                 0.10000000149011612,
                 1.5
@@ -145,9 +145,9 @@
             "Loop": false,
             "MaxLifeTime": 4.0,
             "MaxSpeed": 1000.0,
-            "MinSpeed": 5.0,
-            "Name": "player_hit_blood1",
-            "NumInstance": 120,
+            "MinSpeed": 2.0,
+            "Name": "player_Attack_blood1",
+            "NumInstance": 80,
             "NumKeyFrames": 1,
             "Orbit": false,
             "OrbitAxis": [
@@ -162,12 +162,12 @@
             "PType": 0,
             "Pivot": [
                 0.0,
-                -0.23999999463558197,
+                -0.009999999776482582,
                 0.0
             ],
             "Range": [
                 0.10000000149011612,
-                0.10000000149011612,
+                0.05000000074505806,
                 0.10000000149011612
             ],
             "RenderGroup": 8,
@@ -182,15 +182,16 @@
             ],
             "ShaderPass": 3,
             "Size": [
-                0.029999999329447746,
-                0.03999999910593033
+                0.014999999664723873,
+                0.029999999329447746
             ],
             "Speed": [
-                8.449999809265137,
-                11.899999618530273
+                3.0,
+                6.0
             ],
             "Spin": false,
             "StartTrack": 0,
+            "StretchFactor": 0.029999999329447746,
             "TextureTags": [
                 "",
                 "T_Shere_03_C_HJS",
@@ -209,81 +210,6 @@
             "TileX": 1,
             "TileY": 1,
             "isTileLoop": false
-        },
-        {
-            "Animation": true,
-            "Billboard": true,
-            "CenterColor": [
-                1.0,
-                1.0,
-                1.0,
-                1.0
-            ],
-            "Color": [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-            ],
-            "DistortionStrength": 10.0,
-            "Duration": 24,
-            "EffectType": 0,
-            "EmissiveIntensity": 0.0,
-            "EndTrack": 24,
-            "FlipUV": true,
-            "KeyFrames": [
-                {
-                    "Color": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        1.0
-                    ],
-                    "Intensity": 1.0,
-                    "Interpolation": 0,
-                    "Rotation": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        0.0
-                    ],
-                    "Scale": [
-                        1.7999999523162842,
-                        2.200000047683716,
-                        1.7999999523162842
-                    ],
-                    "TrackPosition": 0.0,
-                    "Translation": [
-                        0.0,
-                        1.0,
-                        0.0
-                    ]
-                }
-            ],
-            "LifeTime": 166.1859130859375,
-            "Loop": false,
-            "Name": "Sprite",
-            "NumKeyFrames": 1,
-            "RenderGroup": 9,
-            "ShaderPass": 3,
-            "StartTrack": 0,
-            "TextureTags": [
-                "T_SubUV_Blood_01_8x8_SC_KMH",
-                "",
-                "",
-                ""
-            ],
-            "TextureUsage": [
-                true,
-                false,
-                false,
-                false
-            ],
-            "Threshold": 0.0,
-            "TickPerSecond": 60.0,
-            "TileTickPerSec": 150.0,
-            "TileX": 8,
-            "TileY": 8
         },
         {
             "Accel": [
@@ -310,10 +236,10 @@
                 1.0
             ],
             "DistortionStrength": 10.0,
-            "Duration": 64,
+            "Duration": 65,
             "EffectType": 1,
             "EmissiveIntensity": 0.0,
-            "EndTrack": 64,
+            "EndTrack": 65,
             "FlipUV": false,
             "Gravity": 9.800000190734863,
             "IsGravity": true,
@@ -346,7 +272,7 @@
                     ]
                 }
             ],
-            "LifeTime": 2021.3365478515625,
+            "LifeTime": 2531.842529296875,
             "LifeTime_Particle": [
                 0.07999999821186066,
                 0.4000000059604645
@@ -356,7 +282,7 @@
             "MaxLifeTime": 2.0,
             "MaxSpeed": 1000.0,
             "MinSpeed": 4.0,
-            "Name": "player_hit_blood2",
+            "Name": "player_Attack_blood2",
             "NumInstance": 30,
             "NumKeyFrames": 1,
             "Orbit": false,
@@ -401,6 +327,7 @@
             ],
             "Spin": false,
             "StartTrack": 0,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_BloodDrop_03_C_LGS",
@@ -419,81 +346,6 @@
             "TileX": 1,
             "TileY": 1,
             "isTileLoop": false
-        },
-        {
-            "Animation": true,
-            "Billboard": true,
-            "CenterColor": [
-                1.0,
-                1.0,
-                1.0,
-                1.0
-            ],
-            "Color": [
-                0.0,
-                0.0,
-                0.0,
-                1.0
-            ],
-            "DistortionStrength": 10.0,
-            "Duration": 24,
-            "EffectType": 0,
-            "EmissiveIntensity": 0.0,
-            "EndTrack": 24,
-            "FlipUV": true,
-            "KeyFrames": [
-                {
-                    "Color": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        1.0
-                    ],
-                    "Intensity": 1.0,
-                    "Interpolation": 0,
-                    "Rotation": [
-                        0.0,
-                        0.0,
-                        0.0,
-                        0.0
-                    ],
-                    "Scale": [
-                        1.7999999523162842,
-                        2.200000047683716,
-                        1.7999999523162842
-                    ],
-                    "TrackPosition": 0.0,
-                    "Translation": [
-                        0.0,
-                        1.0,
-                        0.0
-                    ]
-                }
-            ],
-            "LifeTime": 164.81356811523438,
-            "Loop": false,
-            "Name": "Sprite",
-            "NumKeyFrames": 1,
-            "RenderGroup": 9,
-            "ShaderPass": 3,
-            "StartTrack": 0,
-            "TextureTags": [
-                "T_SubUV_Blood_01_8x8_SC_KMH",
-                "",
-                "",
-                ""
-            ],
-            "TextureUsage": [
-                true,
-                false,
-                false,
-                false
-            ],
-            "Threshold": 0.0,
-            "TickPerSecond": 60.0,
-            "TileTickPerSec": 150.0,
-            "TileX": 8,
-            "TileY": 8
         }
     ],
     "Loop": false,
