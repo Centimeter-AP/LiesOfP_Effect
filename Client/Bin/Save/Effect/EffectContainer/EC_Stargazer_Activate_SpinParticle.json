@@ -2,8 +2,8 @@
     "EffectObject": [
         {
             "Accel": [
-                2.0,
-                3.0
+                1.0,
+                2.0
             ],
             "Animation": true,
             "Billboard": false,
@@ -30,8 +30,8 @@
             "EmissiveIntensity": 0.6000000238418579,
             "EndTrack": 200,
             "FlipUV": false,
-            "Gravity": -0.20000000298023224,
-            "IsGravity": false,
+            "Gravity": -1.5,
+            "IsGravity": true,
             "KeyFrames": [
                 {
                     "Color": [
@@ -61,15 +61,15 @@
                     ]
                 }
             ],
-            "LifeTime": 6315.841796875,
+            "LifeTime": 7033.1103515625,
             "LifeTime_Particle": [
                 0.699999988079071,
-                1.2000000476837158
+                1.2999999523162842
             ],
             "Local": true,
             "Loop": false,
             "MaxLifeTime": 4.0,
-            "MaxSpeed": 2.0,
+            "MaxSpeed": 5.0,
             "MinSpeed": 0.0,
             "Name": "Stargazer_SpinParticle1",
             "NumInstance": 1000,
@@ -81,19 +81,19 @@
                 0.0
             ],
             "OrbitSpeed": [
-                -360.0,
-                -360.0
+                -200.0,
+                -190.0
             ],
             "PType": 0,
             "Pivot": [
                 0.0,
-                -0.004999999888241291,
+                -0.009999999776482582,
                 0.0
             ],
             "Range": [
-                0.07000000029802322,
+                1.0,
                 0.009999999776482582,
-                0.07000000029802322
+                1.0
             ],
             "RenderGroup": 8,
             "RotationAxis": [
@@ -113,7 +113,7 @@
             ],
             "Speed": [
                 0.03999999910593033,
-                0.05000000074505806
+                0.09000000357627869
             ],
             "Spin": false,
             "StartTrack": 0,
