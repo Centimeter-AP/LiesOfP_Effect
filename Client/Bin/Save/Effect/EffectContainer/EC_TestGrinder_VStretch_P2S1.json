@@ -24,12 +24,13 @@
                 0.0,
                 1.0
             ],
+            "DistortionStrength": 10.0,
             "Duration": 200,
             "EffectType": 1,
             "EmissiveIntensity": 1.75,
             "EndTrack": 200,
             "FlipUV": false,
-            "Gravity": 20.800000190734863,
+            "Gravity": 17.100000381469727,
             "IsGravity": true,
             "KeyFrames": [
                 {
@@ -60,7 +61,7 @@
                     ]
                 }
             ],
-            "LifeTime": 2474.72802734375,
+            "LifeTime": 2738.154052734375,
             "LifeTime_Particle": [
                 0.23000000417232513,
                 1.0700000524520874
@@ -71,7 +72,7 @@
             "MaxSpeed": 500.0,
             "MinSpeed": 0.10000000149011612,
             "Name": "Grinder_VerticalParticle",
-            "NumInstance": 100,
+            "NumInstance": 150,
             "NumKeyFrames": 1,
             "Orbit": true,
             "OrbitAxis": [
@@ -85,14 +86,14 @@
             ],
             "PType": 0,
             "Pivot": [
-                0.30000001192092896,
-                -0.15000000074505806,
-                0.5
+                0.15000000596046448,
+                -0.07500000298023224,
+                0.25
             ],
             "Range": [
-                0.07999999821186066,
-                0.07999999821186066,
-                0.07999999821186066
+                0.03999999910593033,
+                0.03999999910593033,
+                0.03999999910593033
             ],
             "RenderGroup": 8,
             "RotationAxis": [
@@ -105,9 +106,10 @@
                 0.0
             ],
             "ShaderPass": 3,
+            "ShrinkThreshold": 0.009999999776482582,
             "Size": [
-                0.010999999940395355,
-                0.02800000086426735
+                0.004999999888241291,
+                0.014999999664723873
             ],
             "Speed": [
                 10.0,
@@ -115,6 +117,7 @@
             ],
             "Spin": false,
             "StartTrack": 0,
+            "StretchFactor": 0.014999999664723873,
             "TextureTags": [
                 "",
                 "T_Shere_07_C_LGS",
@@ -129,8 +132,10 @@
             ],
             "Threshold": 0.0,
             "TickPerSecond": 60.0,
+            "TileTickPerSec": 60.0,
             "TileX": 1,
-            "TileY": 1
+            "TileY": 1,
+            "isTileLoop": false
         },
         {
             "Accel": [
@@ -156,6 +161,7 @@
                 0.0,
                 1.0
             ],
+            "DistortionStrength": 10.0,
             "Duration": 200,
             "EffectType": 1,
             "EmissiveIntensity": 1.7000000476837158,
@@ -192,7 +198,7 @@
                     ]
                 }
             ],
-            "LifeTime": 1924.9886474609375,
+            "LifeTime": 2190.1064453125,
             "LifeTime_Particle": [
                 0.15000000596046448,
                 0.550000011920929
@@ -207,9 +213,9 @@
             "NumKeyFrames": 1,
             "Orbit": true,
             "OrbitAxis": [
-                0.0,
-                1.0,
-                0.0
+                0.5773502588272095,
+                0.5773502588272095,
+                0.5773502588272095
             ],
             "OrbitSpeed": [
                 -180.0,
@@ -237,9 +243,10 @@
                 0.0
             ],
             "ShaderPass": 3,
+            "ShrinkThreshold": 0.009999999776482582,
             "Size": [
-                0.009999999776482582,
-                0.029999999329447746
+                0.004999999888241291,
+                0.014999999664723873
             ],
             "Speed": [
                 5.0,
@@ -247,6 +254,7 @@
             ],
             "Spin": false,
             "StartTrack": 0,
+            "StretchFactor": 0.020999999716877937,
             "TextureTags": [
                 "",
                 "T_Shere_07_C_LGS",
@@ -261,8 +269,10 @@
             ],
             "Threshold": 0.0,
             "TickPerSecond": 60.0,
+            "TileTickPerSec": 60.0,
             "TileX": 1,
-            "TileY": 1
+            "TileY": 1,
+            "isTileLoop": false
         },
         {
             "Animation": false,
@@ -274,11 +284,12 @@
                 1.0
             ],
             "Color": [
-                0.9989645481109619,
-                0.6173117160797119,
-                0.44250887632369995,
-                0.21052390336990356
+                0.9909695982933044,
+                0.5182914137840271,
+                0.3017975687980652,
+                0.4615657329559326
             ],
+            "DistortionStrength": 10.0,
             "Duration": 30,
             "EffectType": 0,
             "EmissiveIntensity": 1.149999976158142,
@@ -367,7 +378,7 @@
                     ]
                 }
             ],
-            "LifeTime": 363.87567138671875,
+            "LifeTime": 631.1036376953125,
             "Loop": true,
             "Name": "Sprite",
             "NumKeyFrames": 3,
@@ -388,6 +399,7 @@
             ],
             "Threshold": 0.0,
             "TickPerSecond": 60.0,
+            "TileTickPerSec": 60.0,
             "TileX": 1,
             "TileY": 1
         }
