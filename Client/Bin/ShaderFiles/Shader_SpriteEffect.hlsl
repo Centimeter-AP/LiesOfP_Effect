@@ -258,6 +258,7 @@ PS_OUT_EFFECT_WB PS_MAIN_MASKDISSOLVE_CWB(PS_IN_BLEND In)
     
     vector vColor;
     
+    vColor = SoftEffect(vPreColor, In.vProjPos);
     vColor.rgb = vPreColor.rgb * mask * g_fIntensity;
     //vColor.a = vPreColor.a * mask;
     vColor.a = g_vColor.a * mask;

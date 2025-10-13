@@ -95,7 +95,7 @@ float4 SoftEffect(float4 vOrigColor, float4 vProjPos)
     {
         float fOldViewZ = vDepthDesc.y * 1000.f;
         float fDiff = (fOldViewZ - vProjPos.w) / vProjPos.w;
-        vOrigColor.a = vOrigColor.a * saturate(fDiff);
+        vOrigColor.a *= saturate(fDiff);
     }
     
     return vOrigColor;
