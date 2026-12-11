@@ -275,6 +275,6 @@ UploadVertexBuffer(smoothNodes);   // 동적 버퍼에 덮어쓰기
 
 > 이 프로젝트는 학습 목적의 모작이며, 원작 Lies of P의 모든 권리는 원작사에 있습니다.
 
-> 이 README의 정리와 이미지 구성에는 AI(Claude)의 도움을 받았으며, 프로젝트 코드는 팀원들이 직접 작성했습니다.
+> 이 README의 정리에는 AI(Claude)의 도움을 받았으며, 프로젝트 코드는 팀원들이 직접 작성했습니다.
 
 📧 bcy4601@gmail.com
