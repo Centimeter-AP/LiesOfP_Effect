@@ -258,11 +258,11 @@ UploadVertexBuffer(smoothNodes);   // 동적 버퍼에 덮어쓰기
 | 이름 | 담당 | GitHub |
 |---|---|---|
 | **박채영** | Effect · Shader | [@Centimeter-AP](https://github.com/Centimeter-AP) |
-| **임동하** |  | [@Limdongha](https://github.com/Limdongha) |
-| **최유경** | | [@YUgyeong-Choi](https://github.com/YUgyeong-Choi) |
-| **김경래** | | [@rudfodkdlel](https://github.com/rudfodkdlel) |
-| **한영웅** | | [@nevido2042](https://github.com/nevido2042) |
-| **김장원** | | [@cowkjw](https://github.com/cowkjw) |
+| **임동하** | Player · Shader · Lighting · Optimization | [@Limdongha](https://github.com/Limdongha) |
+| **최유경** | Framework · Camera System Development | [@YUgyeong-Choi](https://github.com/YUgyeong-Choi) |
+| **김경래** | UI Development · Normal Monster | [@rudfodkdlel](https://github.com/rudfodkdlel) |
+| **한영웅** | Map Tool Development | [@nevido2042](https://github.com/nevido2042) |
+| **김장원** | Animation · Boss Monster Development | [@cowkjw](https://github.com/cowkjw) |
 
 <br>
 
